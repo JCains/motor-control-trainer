@@ -12,6 +12,9 @@
   <img src="docs/screenshots/solved.jpg" width="200" alt="Fault found: the megger reads 0.00 MΩ from T1 to the motor frame, with the explanation" />
   <img src="docs/screenshots/guide.jpg" width="200" alt="Guide to what each meter reading means" />
 </p>
+<p align="center">
+  <img src="docs/screenshots/reverse.jpg" width="200" alt="Forward/reverse starter running in reverse with live wires shown: the R contactor swaps L1 and L3, and a closed R pole reads 0 V" />
+</p>
 
 An interactive troubleshooting trainer for new electricians. It simulates 480 V motor starters (across-the-line and forward/reverse) with a 120 V control circuit and hides one fault per work order. Trainees run the starter, take readings with a virtual meter, and prove what's broken before they name the part.
 
