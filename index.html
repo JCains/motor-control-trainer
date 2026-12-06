@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor Control Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool for apprentices: plain, exact, shop-floor language
+   IDEA an electrical print taped inside a starter's panel door, with a meter in your hand
+   PICTURE the live schematic: 480 V power circuit and 120 V control ladder, every test point clickable
+   COLOUR white print, ANSI 61 enclosure grey, live red, neutral blue, meter yellow, real START green / STOP red
+   TYPE Barlow Semi Condensed (nameplate lettering) + Barlow
+   LAYOUT laptop: schematic left 1.6fr, meter and panel controls right; phone: work order, schematic, meter, controls */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111315);--ink:light-dark(#141618,#e8eaeb);--mute:light-dark(#545b5f,#a3abaf);--line:light-dark(#d3d7d9,#30363a);--panel:light-dark(#eff1f2,#1b1e21);--grey:light-dark(#aeb3b6,#2a2f33);--live:light-dark(#d1241b,#ff6257);--neu:light-dark(#1f6bd1,#6eaaff);--yel:#f2c010;--go:#178a45;--stop:#cf2219;--ok:light-dark(#0f7a3c,#4fd18a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}
+h2{font-size:28px;margin-bottom:12px}
+h3{font-size:20px;margin-bottom:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--neu);outline-offset:2px}
+.band{padding:clamp(22px,3.4vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--grey)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.top p{margin:8px 0 0;max-width:60ch}
+.prog{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.prog i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:block}
+.prog i.d{background:var(--ink)}
+.prog span{margin-left:6px;font-weight:600;white-space:nowrap}
+.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.wo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:start;margin-bottom:14px}
+.wo b{font-family:"Barlow Semi Condensed";font-size:20px;white-space:nowrap}
+.wo p{margin:0;font-size:17px}
+.wo select{font:inherit;font-size:16px;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.print{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+.print svg{display:block;width:100%;min-width:560px;height:auto}
+svg text{font-family:"Barlow Semi Condensed",sans-serif;font-size:14px;fill:var(--ink)}
+svg .w{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .sym{fill:none;stroke:var(--ink);stroke-width:2}
+svg .w.H{stroke:var(--live);stroke-width:3}
+svg .w.N{stroke:var(--neu);stroke-width:3}
+svg .w.B{stroke:var(--live);stroke-width:3;stroke-dasharray:6 4}
+svg .tp{cursor:pointer}
+svg .tp .dot{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+svg .tp:hover .dot{fill:var(--yel)}
+svg .tp .ring{fill:none;stroke-width:3.5;display:none}
+svg .tp.r .ring{display:block;stroke:var(--live)}
+svg .tp.k .ring{display:block;stroke:var(--ink)}
+svg .tp .lab{font-size:13px;fill:var(--mute)}
+#coil{fill:var(--bg)}
+#coil.on{fill:color-mix(in srgb,var(--yel) 70%,transparent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--mute);align-items:center}
+.legend label{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--ink);cursor:pointer}
+.legend input{width:20px;height:20px}
+.side{display:grid;gap:16px;align-content:start}
+.meter{background:var(--yel);color:#141618;border-radius:18px;padding:14px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.disp{background:#c9d4b4;border:3px solid #1b1d1f;border-radius:8px;padding:10px 14px;font-family:"Barlow Semi Condensed";color:#121411}
+.disp #rd{font-size:clamp(40px,5vw,52px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;display:block}
+.disp small{display:block;font-size:14px;min-height:20px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+.seg button,.mbtn{min-height:44px;border-radius:8px;border:2px solid #1b1d1f;background:#fff8d6;color:#141618;font-weight:600}
+.seg button[aria-pressed=true]{background:#1b1d1f;color:var(--yel)}
+.leads{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
+.leads b{white-space:nowrap}
+.leads .r{color:#a3150e}
+.mbtn{padding:0 12px;margin-left:auto}
+.ctl h3,.diag h3{margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.pb{min-height:56px;min-width:96px;border-radius:30px;border:0;color:#fff;font-weight:700;font-family:"Barlow Semi Condensed";font-size:19px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.28);padding:0 18px}
+.pb.go{background:var(--go)}.pb.st{background:var(--stop)}
+.pb[aria-pressed=true]{box-shadow:inset 0 4px 0 rgba(0,0,0,.35);transform:translateY(2px)}
+.plain{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-weight:600}
+.plain:disabled{opacity:.45;cursor:not-allowed}
+.lever[aria-pressed=false]{background:var(--ink);color:var(--bg)}
+.stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:14px 0 0;font-size:15px}
+.stat dt{color:var(--mute)}.stat dd{margin:0;font-weight:600}
+.hot{color:var(--live)}.good{color:var(--ok)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--live);width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
+.ans{min-height:44px;text-align:left;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:6px 12px;font-size:15px}
+.ans:hover{border-color:var(--ink)}
+.ans.no{text-decoration:line-through;opacity:.5}
+.ans.yes{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.grp{font-size:14px;color:var(--mute);margin:10px 0 6px}
+.fb{margin-top:12px;font-size:15px}
+.fb.win{border-left:4px solid var(--ok);padding-left:12px}
+.fb.win button{margin-top:10px}
+.hintrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.hintrow p{margin:0;font-size:15px}
+.log{margin:10px 0 0;padding:0;list-style:none;font-size:14px;max-height:180px;overflow:auto;font-variant-numeric:tabular-nums}
+.log li{padding:4px 0;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:space-between}
+.log li span:last-child{white-space:nowrap;font-weight:600}
+.learn{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px;max-width:1240px;margin:0 auto}
+.cols p,.cols li{max-width:66ch}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Semi Condensed";font-size:16px}
+.safe{background:var(--ink);color:var(--bg);border-radius:10px;padding:18px 20px}
+.safe h2{color:var(--yel)}
+.safe li{margin-bottom:6px}
+.mini{display:none}
+@media(max-width:999px){.work{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
+@media(max-width:600px){.wo{grid-template-columns:minmax(0,1fr)}.mini{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--yel);color:#141618;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-between;gap:12px;font-family:"Barlow Semi Condensed";font-size:18px;font-weight:700}body{padding-bottom:56px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div><h1>Motor control troubleshooting</h1>
+  <p>A 480 V across-the-line starter with a 120 V control circuit has one hidden fault. Run it, put your meter on it, and prove what's broken before you swap a part.</p></div>
+  <div class="prog" id="prog" aria-label="Faults solved"></div>
+</div></header>
+
+<main class="work">
+  <section>
+    <div class="card">
+      <div class="wo">
+        <b id="wonum">Work order</b>
+        <p id="sym"></p>
+        <select id="pick" aria-label="Choose a fault"></select>
+      </div>
+      <div class="print" role="group" aria-label="Schematic with test points">
+<svg viewBox="0 0 640 400" id="sch">
+  <text x="36" y="20">L1</text><text x="86" y="20">L2</text><text x="136" y="20">L3</text>
+  <text x="18" y="396" style="font-size:12px;fill:var(--mute)">480 V, 3 phase</text>
+  <g id="pw"></g>
+  <line x1="56" y1="76" x2="172" y2="76" class="sym" stroke-dasharray="4 4"/>
+  <text x="176" y="81">DS</text>
+  <text x="172" y="204">M</text>
+  <text x="172" y="256">OL</text>
+  <circle cx="100" cy="352" r="28" class="sym" style="fill:var(--bg)"/>
+  <text x="100" y="357" text-anchor="middle">MTR</text>
+  <path d="M128 352H152V372M140 372h24M145 378h14M150 384h4" class="sym"/>
+  <rect x="390" y="24" width="80" height="26" rx="3" class="sym"/>
+  <text x="430" y="42" text-anchor="middle">CPT</text>
+  <text x="430" y="16" text-anchor="middle" style="font-size:12px;fill:var(--mute)">480 : 120 V, fed from A1 · A2</text>
+  <g id="cw"></g>
+  <rect x="244" y="70" width="12" height="30" class="sym" style="fill:var(--bg)"/>
+  <text x="238" y="90" text-anchor="end">FU</text>
+  <circle cx="284" cy="170" r="3" class="sym"/><circle cx="316" cy="170" r="3" class="sym"/>
+  <line x1="280" y1="177" x2="320" y2="177" class="sym"/><line x1="300" y1="177" x2="300" y2="156" class="sym"/><line x1="292" y1="156" x2="308" y2="156" class="sym"/>
+  <text x="300" y="148" text-anchor="middle">STOP</text>
+  <circle cx="374" cy="170" r="3" class="sym"/><circle cx="406" cy="170" r="3" class="sym"/>
+  <line x1="370" y1="160" x2="410" y2="160" class="sym"/><line x1="390" y1="160" x2="390" y2="148" class="sym"/><line x1="382" y1="148" x2="398" y2="148" class="sym"/>
+  <text x="390" y="140" text-anchor="middle">START</text>
+  <line x1="384" y1="220" x2="384" y2="240" class="sym"/><line x1="396" y1="220" x2="396" y2="240" class="sym"/>
+  <text x="390" y="258" text-anchor="middle">M aux</text>
+  <circle id="coil" cx="480" cy="170" r="15" class="sym"/>
+  <text x="480" y="175" text-anchor="middle">M</text>
+  <line x1="545" y1="160" x2="545" y2="180" class="sym"/><line x1="557" y1="160" x2="557" y2="180" class="sym"/><line x1="539" y1="182" x2="563" y2="158" class="sym"/>
+  <text x="551" y="150" text-anchor="middle">OL</text>
+  <path d="M596 232h28M601 238h18M606 244h8" class="sym"/>
+  <text x="250" y="300" style="font-size:13px;fill:var(--mute)">Contacts shown in their normal, de-energized state.</text>
+  <text x="250" y="318" style="font-size:13px;fill:var(--mute)">Click any dot to place a meter lead.</text>
+  <g id="tps"></g>
+</svg>
+      </div>
+      <div class="legend">
+        <label><input type="checkbox" id="xray"> Show live wires (counts as a hint)</label>
+        <span><b class="hot">Red</b> hot</span><span><b style="color:var(--neu)">Blue</b> neutral side</span><span><b class="hot">Dashed</b> backfed through the motor</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="meter" aria-label="Multimeter">
+      <div class="disp"><span id="rd" aria-live="polite">- - -</span><small id="rdn">Place both leads on test points</small></div>
+      <div class="seg"><button data-m="V" aria-pressed="true">V~ Volts</button><button data-m="R" aria-pressed="false">Ω Ohms</button><button data-m="M" aria-pressed="false">MΩ Megger</button></div>
+      <div class="leads"><span>Red <b class="r" id="lr">none</b></span><span>Black <b id="lb">none</b></span><span id="nx">Next click: red</span><button class="mbtn" id="clr">Clear leads</button></div>
+    </section>
+
+    <section class="card ctl">
+      <h3>Starter panel</h3>
+      <div class="btns">
+        <button class="pb go" id="bstart" aria-pressed="false">START</button>
+        <button class="pb st" id="bstop" aria-pressed="false">STOP</button>
+      </div>
+      <p style="font-size:14px;color:var(--mute);margin:8px 0 10px">Buttons latch here so you can hold one and probe. Click again to let go.</p>
+      <div class="btns">
+        <button class="plain lever" id="disc" aria-pressed="true">Disconnect: ON</button>
+        <button class="plain" id="reset">OL reset</button>
+        <button class="plain" id="hand" aria-pressed="false" disabled>Push contactor in by hand</button>
+        <button class="plain" id="rfu" disabled>Replace FU</button>
+        <button class="plain" id="rpf" disabled>Replace power fuses</button>
+        <button class="plain" id="tug" disabled>Tug-test wire at red lead</button>
+      </div>
+      <dl class="stat">
+        <dt>Contactor</dt><dd id="sM"></dd>
+        <dt>Motor</dt><dd id="sMot"></dd>
+        <dt>Overload</dt><dd id="sOL"></dd>
+        <dt>Control fuse</dt><dd id="sFU"></dd>
+        <dt>Power fuses</dt><dd id="sPF"></dd>
+      </dl>
+      <div class="bar" id="heat" hidden><i></i></div>
+    </section>
+
+    <section class="card diag">
+      <h3>What's the fault?</h3>
+      <div id="answers"></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div class="hintrow"><button class="plain" id="hint">Hint</button><p id="hinttxt"></p></div>
+      <h3 style="margin-top:16px">Readings <span id="cnt" style="color:var(--mute);font-size:16px"></span></h3>
+      <ul class="log" id="log"></ul>
+    </section>
+  </aside>
+</main>
+
+<section class="band learn">
+  <div class="cols">
+    <div>
+      <h2>How this starter works</h2>
+      <ol class="steps">
+        <li>The disconnect (DS) feeds 480 V through fuses F1–F3 to the contactor's three main poles, then through the overload heaters to the motor.</li>
+        <li>A control power transformer (CPT) steps 480 V down to 120 V. X1 is the hot side, fused by FU; X2 is the grounded side.</li>
+        <li>Press START: current flows X1 → FU → STOP (closed) → START → M coil → OL contact → X2. The coil pulls the contactor in.</li>
+        <li>The M auxiliary contact closes with it and bypasses START. That's the seal-in, so the motor keeps running after you let go.</li>
+        <li>Press STOP, or let the overload trip, and the coil circuit opens. The contactor drops out and the seal-in opens with it.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>A method that finds faults</h2>
+      <ol class="steps">
+        <li><b>Get the story.</b> Ask the operator what happened and what changed. See the symptom yourself.</li>
+        <li><b>Sort it by symptom.</b> Contactor won't pull in: control circuit. Pulls in but motor hums: power circuit or motor. Runs only while START is held: seal-in.</li>
+        <li><b>Prove control power.</b> X1 to X2 first. No point chasing a rung with no voltage.</li>
+        <li><b>Split the circuit.</b> Black lead on X2, walk the red lead along the rung. Where voltage stops, the open is just before.</li>
+        <li><b>Find voltage where it shouldn't be.</b> Full voltage across a contact or fuse that should be closed: that's your open.</li>
+        <li><b>Lock out, confirm, fix, find the cause.</b> Prove it in Ω, replace the part, ask why it failed, then run it with the operator. A fuse that blows again is telling you about a short: find it before the next fuse.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+    <div style="grid-column:1/-1">
+      <h2>What your meter is telling you</h2>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>You measure</th><th>You read</th><th>It means</th></tr></thead>
+        <tbody>
+          <tr><td>Across a contact or fuse that should be closed</td><td>About 0 V</td><td>It's closed. Also check to X2: 0 V everywhere can just mean no power reaches it.</td></tr>
+          <tr><td>Across a contact or fuse that should be closed</td><td>Full voltage</td><td>It's open. The circuit on both sides is fine, so the voltage appears across the gap.</td></tr>
+          <tr><td>Across a coil that should be energized</td><td>Full voltage, no pull-in</td><td>Coil open or contactor jammed. Confirm the coil in Ω.</td></tr>
+          <tr><td>A point to X2</td><td>0 V</td><td>Something between X1 and that point is open.</td></tr>
+          <tr><td>Ω across a part, locked out</td><td>OL</td><td>Open circuit. A good contact reads under 1 Ω; this coil reads about 14 Ω.</td></tr>
+          <tr><td>Ω across a coil, locked out</td><td>Far below normal (0.3 Ω, not 14 Ω)</td><td>Shorted coil. It will blow FU every time START closes.</td></tr>
+          <tr><td>Ω from a wire number to G, locked out</td><td>About 0 Ω on anything but X2</td><td>That wire is grounded. Open switches one at a time to find which section.</td></tr>
+          <tr><td>A point that should hold steady, watching MAX</td><td>MAX jumps to full voltage</td><td>An intermittent open: usually a loose terminal. Tug-test the wires there.</td></tr>
+          <tr><td>Megger from a motor lead to the frame, locked out</td><td>Under about 1 MΩ</td><td>Insulation has broken down. A grounded motor blows fuses the moment the contactor closes. Good motors read hundreds to thousands of MΩ.</td></tr>
+          <tr><td>Phase to phase below a blown fuse, motor running</td><td>About 240 V or 416 V</td><td>The motor backfeeds the dead leg. Measure across the fuse, not just below it.</td></tr>
+          <tr><td>A disconnected wire with a high-impedance meter</td><td>A few to 80 V</td><td>Ghost voltage from nearby wiring. Switch to LoZ mode to tell it from real voltage.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+    <div class="safe" style="grid-column:1/-1">
+      <h2>Safety comes before the meter</h2>
+      <ul>
+        <li>Live troubleshooting is for qualified people following NFPA 70E (or your local rules) and your company's program: energized work permit where required, and the arc-flash PPE on the panel label.</li>
+        <li>Use a CAT III or CAT IV rated meter with leads in good shape. Test live-dead-live: prove the meter on a known source before and after you trust a zero.</li>
+        <li>Lock out and tag out before you touch parts or use Ω. Ohms on a live circuit can destroy the meter and hurt you.</li>
+        <li>The line side of the disconnect stays live when it's off. Try L1 to L2 with the disconnect off in the trainer.</li>
+        <li>This trainer is practice for your reasoning. It doesn't replace supervised time in a real panel.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="mini" aria-hidden="true"><span id="mlead">Leads: none</span><span id="mrd">- - -</span></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ANS=[['fu','Control fuse FU','c'],['stop','STOP button','c'],['start','START button','c'],['seal','M aux (seal-in)','c'],['coil','M coil open','c'],['scoil','M coil shorted','c'],['gnd','Wire grounded','c'],['loose','Loose wire','c'],['ol','Overload contact','c'],['f1','Fuse F1','p'],['f2','Fuse F2','p'],['f3','Fuse F3','p'],['m1','M pole L1','p'],['m2','M pole L2','p'],['m3','M pole L3','p'],['mot','Motor winding open','p'],['mgnd','Motor grounded','p']];
+const FAULTS=[
+ {id:'fu',fu:0,sym:'Conveyor 3 is dead. The operator pressed START: no click from the starter, nothing moves. The disconnect is on.',hints:['Prove control power first: leads on X1 and X2.','X1 to X2 is good. Hold START, then measure 1 to X2 and across the fuse (X1 to 1).'],why:'Hold START and measure across FU (X1 to 1): 120 V. A good fuse drops almost nothing, so full voltage across it means it\'s open. Locked out, X1 to 1 reads OL. Before you replace it, check for a reason it blew: the coil should read about 14 Ω and no wire number except X2 should read 0 Ω to ground. Here they test clean, so this fuse simply failed.'},
+ {id:'stop',sym:'Mixer won\'t start. It quit mid-shift right after someone hit the STOP button hard.',hints:['Control power good? Hold START, black lead on X2, and walk the red lead along the rung: 1, 2, 3.','Voltage at 1 but none at 2 means the open is between them.'],why:'With START held, 1 to X2 reads 120 V but 2 to X2 reads 0 V, and across STOP (1 to 2) you get the full 120 V. STOP is normally closed and should drop about 0 V. Locked out, 1 to 2 reads OL with the button released. Replace the contact block.'},
+ {id:'start',sym:'Pump won\'t start. The operator pressed START over and over. Not a sound from the starter.',hints:['The contactor never pulls in, so stay in the control circuit. Hold START while you measure.','With START held, how much voltage should there be across it?'],why:'1 and 2 both read 120 V to X2, and with START held there\'s still 120 V across it (2 to 3). A closed contact drops about 0 V, so the START contact isn\'t making. Locked out, hold the button and 2 to 3 still reads OL.'},
+ {id:'seal',sym:'Exhaust fan runs only while the operator holds START. The moment they let go, it stops.',hints:['What keeps the coil energized after START is released?','Disconnect off, push the contactor in by hand, and check the M aux contact (2 to 3) in Ω.'],why:'START, the coil and the overload are fine, so the contactor pulls in. After START is released, current has to flow through the M auxiliary contact from 2 to 3. Locked out with the contactor pushed in by hand, 2 to 3 should read about 0 Ω. It reads OL: the auxiliary contact block is bad or has fallen off.'},
+ {id:'coil',sym:'Conveyor won\'t start. You hold START and hear nothing from the starter, but the controls clearly have power.',hints:['Hold START and measure across the coil: 3 to 4.','Voltage across the coil and still no pull-in. Lock out and measure the coil.'],why:'With START held, 3 to 4 reads 120 V, yet the contactor doesn\'t pull in. The voltage is at the coil, so the coil itself is open. Locked out, 3 to 4 reads OL instead of about 14 Ω. Replace the coil with one of the same voltage.'},
+ {id:'ol',sym:'Press won\'t start. The operator already pushed OL reset, and the overload\'s trip flag shows normal.',hints:['Hold START and measure 4 to X2.','Full voltage across a contact that should be closed means it\'s open.'],why:'With START held, 4 to X2 reads 120 V: the full control voltage sits across the overload contact, which should be closed. The trip flag says normal and reset does nothing, so the contact has failed. Locked out, 4 to X2 reads OL. Replace the overload relay and set it to the motor nameplate FLA.'},
+ {id:'f2',ol:1,pf:[0,1,0],sym:'Compressor motor hums and won\'t turn. The overload has tripped twice today.',hints:['A tripped overload is a symptom. With the motor off, check all three phases below the fuses: B1–B2, B2–B3, B1–B3.','One pair reads 0 V? Measure across each fuse (A to B on the same phase).'],why:'With the motor off, B1–B3 reads 480 V but B1–B2 and B2–B3 read 0 V: nothing below F2. Run it and the motor backfeeds the dead leg, so B1 to B2 reads about 240 V and across F2 you read about 416 V. That fools people. The overload did its job: the motor was single-phasing. Locked out, F2 reads OL. Megger the motor before you replace it: here it tests clean, so the fuse simply failed.'},
+ {id:'m3',ol:1,sym:'Exhaust fan hums for a few seconds, then the overload trips. The fuses were replaced last week.',hints:['With the motor off, check the phases below the fuses (B points). All good? The fault shows only while it runs.','Put your leads across each contactor pole (B to T on the same phase), then reset and press START.'],why:'The fuses are good, but with the contactor pulled in, B3 to T3 reads about 416 V across a pole that should be closed. The motor backfeeds T3, so it isn\'t dead, just wrong. Locked out with the contactor pushed in by hand, B3 to T3 reads OL. Replace the contacts and check the other poles for pitting.'},
+ {id:'mot',ol:1,sym:'Agitator motor hums and trips the overload. An apprentice already checked T1, T2 and T3 while it ran: 480 V on every pair.',hints:['Good voltage at the motor leads points at the motor itself.','Lock out and measure phase to phase at the motor leads: T1–T2, T2–T3, T1–T3. The three should match.'],why:'Every voltage is right, 480 V phase to phase at the T leads while it hums. Locked out, T1–T3 reads about 2.4 Ω but T1–T2 and T2–T3 read OL: an open winding. The starter is fine and the motor goes to the shop. Megger a motor before you put it back in service.'},
+ {id:'scoil',fu:0,sym:'Conveyor won\'t start. Night shift replaced the control fuse twice, and it blows the moment someone presses START.',hints:['FU only blows when START closes. What does START connect? Don\'t put a new fuse in and press START until you know.','Lock out and measure the coil in Ω: 3 to 4. A good coil reads about 14 Ω.'],why:'The fuse blows only when START closes, so the short is in what START connects: the coil. Locked out, 3 to 4 reads about 0.3 Ω instead of 14 Ω. The coil\'s insulation has broken down and it\'s a dead short across 120 V. Replace the coil, then the fuse. A fuse that blows twice in a row isn\'t bad luck.'},
+ {id:'gnd',fu:0,sym:'Packaging line: put a new control fuse in, turn the disconnect on, and it blows instantly. Nobody touched START.',hints:['FU blows with no button pressed, so look at what\'s energized at rest: X1, 1 and 2.','Lock out and measure each wire number to G. X2 should read 0 Ω; 1 and 2 should read OL. Try holding STOP while you measure.'],why:'Locked out, 1 to G and 2 to G both read about 0 Ω. Hold STOP and 1 to G goes to OL while 2 to G stays at 0 Ω, so wire 2 is touching ground. X2 is bonded to ground, so that\'s a dead short across the CPT the moment power comes on. Look for nicked insulation where the wire runs past the door hinge or a sharp knockout, and replace the wire.'},
+ {id:'loose',sym:'Conveyor drops out at random, sometimes twice a minute, then starts fine again. It\'s worse when the press next to it is running.',hints:['Random dropouts with no trip flag point at a connection. Hold START, put your leads across one section of the rung, and watch MAX. Then move to the next section.','Where MAX jumps to 120 V, the circuit is opening between those two points. Lock out and tug-test the wires there.'],why:()=>{const w=LOOSE[S.lw];return `With START held, ${w.pair} sits at about 0 V and then jumps to 120 V for a moment: the circuit is opening right there. Nothing trips and every part reads fine in Ω at rest, which fools people. Locked out, a tug test on wire ${S.lw} pulls it out of ${w.at}. Re-terminate it, torque the screw to spec, and tug-test its neighbours.`}},
+ {id:'mgnd',ol:1,pf:[1,0,0],sym:'Well pump hums and trips the overload. Maintenance found F1 blown, replaced it, and it blew again the moment the pump started.',hints:['A fuse that blows the instant the contactor closes points downstream of the contactor: the motor leads or the motor.','Lock out and test each T lead to G at the motor frame, in Ω and then with the megger. Good insulation reads OL in Ω and over 2000 MΩ on the megger.'],why:'F1 blows the instant the contactor closes, so the short is past the contactor. Locked out, T1 to the motor frame reads about 0.4 Ω, and the megger reads 0.00 MΩ instead of over 2000 MΩ: the insulation has broken down to the frame. T2 and T3 read low to ground as well, through the windings. Lift the leads at the motor\'s terminal box and test again to tell the motor from the cable. Then replace the fuses only after the motor is repaired.'},
+];
+// test points: id, x, y, label x offset, label y offset, anchor
+const TP=[];
+['1','2','3'].forEach((n,i)=>{const x=50+i*50;[['L',42],['A',108],['B',176],['T',290]].forEach(([p,y])=>TP.push({id:p+n,x,y,lx:10,ly:5,a:'start'}))});
+TP.push({id:'X1',x:250,y:52,lx:-10,ly:5,a:'end'},{id:'1',x:250,y:135,lx:-10,ly:5,a:'end'},{id:'2',x:345,y:170,lx:-8,ly:22,a:'end'},{id:'3',x:440,y:170,lx:8,ly:22,a:'start'},{id:'4',x:520,y:170,lx:0,ly:24,a:'middle'},{id:'X2',x:610,y:105,lx:12,ly:5,a:'start'},{id:'G',x:610,y:212,lx:12,ly:5,a:'start'},{id:'MG',x:152,y:352,lx:10,ly:5,a:'start'});
+// wire segments: node, path
+const PW=[];
+[0,1,2].forEach(i=>{const x=50+i*50,n=i+1;PW.push(['L'+n,`M${x} 28V62`],['A'+n,`M${x} 90V125`],['B'+n,`M${x} 160V192`],['T'+n,`M${x} 204V238M${x} 262V318`])});
+PW.push(['T1','M50 318L78 338'],['T2','M100 318V324'],['T3','M150 318L122 338']);
+const CW=[['X1','M390 38H250V70'],['1','M250 100V170H281'],['2','M319 170H371M345 170V230H384'],['3','M409 170H465M396 230H440V170'],['4','M495 170H545'],['X2','M557 170H610V38H470M610 170V232']];
+const sym=[0,1,2].map(i=>{const x=50+i*50;return `<line x1="${x}" y1="62" x2="${x+14}" y2="88" class="sym"/><circle cx="${x}" cy="62" r="2.5" class="sym"/><circle cx="${x}" cy="90" r="2.5" class="sym"/><rect x="${x-6}" y="125" width="12" height="35" class="sym" style="fill:var(--bg)"/><text x="${x+9}" y="150" style="font-size:12px">F${i+1}</text><line x1="${x-10}" y1="192" x2="${x+10}" y2="192" class="sym"/><line x1="${x-10}" y1="204" x2="${x+10}" y2="204" class="sym"/><path d="M${x} 238l6 4-12 8 12 8-6 4" class="sym"/>`}).join('');
+$('#pw').innerHTML=PW.map(([n,d])=>`<path class="w" data-n="${n}" d="${d}"/>`).join('')+sym;
+$('#cw').innerHTML=CW.map(([n,d])=>`<path class="w" data-n="${n}" d="${d}"/>`).join('');
+$('#tps').innerHTML=TP.map(t=>`<g class="tp" data-t="${t.id}" tabindex="0" role="button" aria-label="Test point ${t.id}"><circle cx="${t.x}" cy="${t.y}" r="16" fill="transparent"/><circle class="ring" cx="${t.x}" cy="${t.y}" r="10"/><circle class="dot" cx="${t.x}" cy="${t.y}" r="5.5"/><text class="lab" x="${t.x+t.lx}" y="${t.y+t.ly}" text-anchor="${t.a}">${t.id}</text></g>`).join('');
+
+const LOOSE={'1':{pair:'X1 to 1',at:'the bottom of the FU fuse holder',edge:'fu'},'2':{pair:'1 to 2',at:'the STOP button terminal',edge:'stop'},'3':{pair:'2 to 3',at:'the coil terminal',edge:'w3'},'4':{pair:'4 to X2',at:'the OL terminal',edge:'ol'},'X2':{pair:'4 to X2',at:'the terminal block on the OL side',edge:'ol'}};
+const lo=e=>F()==='loose'&&!S.lc&&LOOSE[S.lw].edge===e;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let solved=store.get('mct-solved',[]);
+const S={fi:0,disc:true,start:false,stop:false,M:false,hand:false,ol:false,pfb:[0,0,0],fuOk:true,lc:true,lcT:0,max:0,heat:0,mode:'V',red:null,blk:null,next:'red',log:[],wrong:[],hints:0,xray:false,done:false};
+const F=()=>FAULTS[S.fi].id;
+const PH=[0,-120,120].map(d=>[277*Math.cos(d*Math.PI/180),277*Math.sin(d*Math.PI/180)]);
+
+function uf(edges){const p={};const f=x=>{if(p[x]===undefined)p[x]=x;return p[x]===x?x:(p[x]=f(p[x]))};edges.forEach(([a,b])=>{p[f(a)]=f(b)});return f}
+function ctrlSw(){const f=F(),cl=S.M||S.hand;return[['X1','1',S.fuOk&&!lo('fu'),.05],['1','2',!S.stop&&f!=='stop'&&!lo('stop'),.05],['2','3',S.start&&f!=='start'&&!lo('w3'),.05],['2','3',cl&&f!=='seal'&&!lo('w3'),.05],['4','X2',!S.ol&&f!=='ol'&&!lo('ol'),.05],['X2','G',true,.05],['2','G',f==='gnd',.05],['3','4',f==='scoil',.3]]}
+const coilOk=()=>F()!=='coil'&&F()!=='scoil'
+function ctrl(){
+  const sw=ctrlSw(),r=uf(sw.filter(s=>s[2]));const lab={},coil=coilOk();
+  if(S.disc&&r('X1')===r('X2'))return{short:true,lab:()=>null,en:false};
+  if(S.disc){lab[r('X1')]='H';lab[r('X2')]='N'}
+  const a=r('3'),b=r('4');
+  if(coil&&a!==b)for(let k=0;k<2;k++){if(lab[a]&&!lab[b])lab[b]=lab[a];if(lab[b]&&!lab[a])lab[a]=lab[b]}
+  const en=coil&&a!==b&&lab[a]&&lab[b]&&lab[a]!==lab[b];
+  return{lab:n=>lab[r(n)]||null,en:!!en};
+}
+function power(){
+  const f=F(),cl=S.M||S.hand,P={},bf={};
+  for(let i=0;i<3;i++){const n=i+1,L=PH[i],A=S.disc?L:null,B=A&&!S.pfb[i]?A:null,T=B&&cl&&f!=='m'+n?B:null;P['L'+n]=L;P['A'+n]=A;P['B'+n]=B;P['T'+n]=T}
+  P.MG=[0,0];
+  const wind=[0,1,2].map(i=>!(f==='mot'&&i===1));let state='stopped';
+  if(cl&&S.disc){
+    const live=[0,1,2].filter(i=>P['T'+(i+1)]);
+    if(live.length===3&&wind.every(Boolean))state='run';else if(live.length>=2)state='hum';
+    const fed=live.filter(i=>wind[i]);
+    if(fed.length>=2){const star=[fed.reduce((s,i)=>s+P['T'+(i+1)][0],0)/fed.length,fed.reduce((s,i)=>s+P['T'+(i+1)][1],0)/fed.length];
+      [0,1,2].forEach(i=>{const n=i+1;if(!P['T'+n]&&wind[i]){const v=f==='mgnd'&&i===0?[0,0]:star;P['T'+n]=v;bf['T'+n]=1;if(!P['B'+n]&&f!=='m'+n){P['B'+n]=v;bf['B'+n]=1}}})}
+  }
+  return{P,bf,state};
+}
+function settle(){for(let k=0;k<8;k++){const c=ctrl();if(c.short){S.fuOk=false;S.blew=1;continue}if(c.en===S.M)break;S.M=c.en}
+  if(F()==='mgnd'&&S.disc&&(S.M||S.hand)&&!S.pfb[0]){S.pfb[0]=1;S.pblew=1}}
+function reff(nodes,edges,a,b){
+  if(a===b)return 0;const adj={};nodes.forEach(n=>adj[n]=[]);edges.forEach(([p,q])=>{adj[p].push(q);adj[q].push(p)});
+  const seen=new Set([a]),st=[a];while(st.length){const n=st.pop();for(const m of adj[n])if(!seen.has(m)){seen.add(m);st.push(m)}}
+  if(!seen.has(b))return Infinity;
+  const ns=[...seen].filter(n=>n!==b),ix={};ns.forEach((n,i)=>ix[n]=i);const N=ns.length,G=ns.map(()=>Array(N+1).fill(0));
+  edges.forEach(([p,q,R])=>{if(!seen.has(p))return;const g=1/R;[[p,q],[q,p]].forEach(([u,v])=>{if(u===b)return;G[ix[u]][ix[u]]+=g;if(v!==b)G[ix[u]][ix[v]]-=g})});
+  G[ix[a]][N]=1;
+  for(let i=0;i<N;i++){let m=i;for(let k=i+1;k<N;k++)if(Math.abs(G[k][i])>Math.abs(G[m][i]))m=k;[G[i],G[m]]=[G[m],G[i]];for(let k=0;k<N;k++)if(k!==i&&G[k][i]){const q=G[k][i]/G[i][i];for(let j=i;j<=N;j++)G[k][j]-=q*G[i][j]}}
+  return G[ix[a]][N]/G[ix[a]][ix[a]];
+}
+const isP=id=>/^([LABT]\d|MG)$/.test(id);
+function measure(){
+  const a=S.red,b=S.blk;if(!a||!b)return{v:'- - -',n:'Place both leads on test points'};
+  if(isP(a)!==isP(b))return{v:'- - -',n:'Different circuits: the CPT isolates control from power'};
+  if(S.mode==='V'){
+    if(isP(a)){const{P}=power(),A=P[a],B=P[b];const v=A&&B?Math.hypot(A[0]-B[0],A[1]-B[1]):0;return{v:v.toFixed(1)+' V',n:a+' to '+b,num:v}}
+    const c=ctrl(),la=c.lab(a),lb=c.lab(b);const v=la&&lb&&la!==lb?120.4:0;return{v:v.toFixed(1)+' V',n:a+' to '+b,num:v};
+  }
+  if(S.disc)return{v:'LIVE',n:'Voltage present. Disconnect off and lock out before using Ω or the megger',warn:1};
+  if(/^L/.test(a)||/^L/.test(b))return{v:'LIVE',n:'Line side of the disconnect is still 480 V',warn:1};
+  const f=F(),cl=S.M||S.hand;let R;
+  if(isP(a)){const E=[];if(f==='mgnd')E.push(['T1','MG',.4]);for(let i=1;i<=3;i++){if(!S.pfb[i-1])E.push(['A'+i,'B'+i,.05]);if(cl&&f!=='m'+i)E.push(['B'+i,'T'+i,.05]);if(!(f==='mot'&&i===2))E.push(['T'+i,'S',1.2])}
+    R=reff(['A1','A2','A3','B1','B2','B3','T1','T2','T3','S','MG'],E,a,b)}
+  else{const E=ctrlSw().filter(s=>s[2]).map(s=>[s[0],s[1],s[3]]);if(coilOk())E.push(['3','4',14]);R=reff(['X1','1','2','3','4','X2','G'],E,a,b)}
+  if(S.mode==='M')return{v:R===Infinity?'>2000 MΩ':(R/1e6).toFixed(2)+' MΩ',n:a+' to '+b+', 500 V test'};
+  return{v:R===Infinity?'OL':(R<1?R.toFixed(2):R.toFixed(1))+' Ω',n:a+' to '+b};
+}
+function ctxt(){const c=[];if(!S.disc)c.push('DS off');if(S.start)c.push('START held');if(S.stop)c.push('STOP held');if(S.hand)c.push('pushed in');if(S.M)c.push('pulled in');return c.join(', ')}
+function logReading(){const m=measure();if(!S.red||!S.blk||m.v==='- - -'||m.warn)return;const t=`${{V:'V',R:'Ω',M:'MΩ'}[S.mode]} ${S.red}→${S.blk}${ctxt()?' ('+ctxt()+')':''}`;const last=S.log[0];if(last&&last[0]===t&&last[1]===m.v)return;S.log.unshift([t,m.v]);S.log=S.log.slice(0,60)}
+
+function render(){
+  const c=ctrl(),{P,bf,state}=power(),m=measure();
+  if(m.num>S.max)S.max=m.num;$('#rd').textContent=m.v;$('#rd').style.color=m.warn?'#b3140b':'';$('#rdn').textContent=m.n+(m.num!==undefined?' · MAX '+S.max.toFixed(1)+' V':'');
+  $('#mrd').textContent=m.v;$('#mlead').textContent=(S.red||'–')+' → '+(S.blk||'–');
+  $('#lr').textContent=S.red||'none';$('#lb').textContent=S.blk||'none';$('#nx').textContent='Next click: '+(S.next==='red'?'red':'black');
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  document.querySelectorAll('.tp').forEach(g=>{g.classList.toggle('r',g.dataset.t===S.red);g.classList.toggle('k',g.dataset.t===S.blk)});
+  document.querySelectorAll('#cw .w').forEach(p=>{const l=S.xray?c.lab(p.dataset.n):null;p.setAttribute('class','w'+(l?' '+l:''))});
+  document.querySelectorAll('#pw .w').forEach(p=>{const n=p.dataset.n,l=S.xray&&P[n]?(bf[n]?' B':' H'):'';p.setAttribute('class','w'+l)});
+  $('#coil').classList.toggle('on',S.M||S.hand);
+  $('#bstart').setAttribute('aria-pressed',S.start);$('#bstop').setAttribute('aria-pressed',S.stop);
+  $('#disc').setAttribute('aria-pressed',S.disc);$('#disc').textContent='Disconnect: '+(S.disc?'ON':'OFF, locked');
+  $('#hand').disabled=S.disc;$('#hand').setAttribute('aria-pressed',S.hand);$('#hand').textContent=S.hand?'Release contactor':'Push contactor in by hand';
+  $('#sM').textContent=S.hand?'Held in by hand':S.M?'Pulled in':'Open';
+  const mt={run:['Running','good'],hum:['Humming, not turning','hot'],stopped:['Stopped','']}[state];
+  $('#sMot').textContent=mt[0];$('#sMot').className=mt[1];
+  $('#sOL').textContent=S.ol?'Tripped (flag showing)':'Normal';$('#sOL').className=S.ol?'hot':'';
+  $('#sFU').textContent=S.fuOk?'Good':S.blew?'Blown, just now':'Blown';$('#sFU').className=S.fuOk?'':'hot';
+  $('#rfu').disabled=S.disc||S.fuOk;const pb=S.pfb.map((b,i)=>b?'F'+(i+1):'').filter(Boolean);$('#sPF').textContent=pb.length?pb.join(', ')+' blown'+(S.pblew?', just now':''):'Good';$('#sPF').className=pb.length?'hot':'';$('#rpf').disabled=S.disc||!pb.length;$('#tug').disabled=S.disc||!S.red;
+  $('#heat').hidden=state!=='hum';$('#heat i').style.width=Math.min(100,S.heat/12*100)+'%';
+  $('#cnt').textContent=S.log.length?`(${S.log.length})`:'';
+  $('#log').innerHTML=S.log.length?S.log.map(([t,v])=>`<li><span>${t}</span><span>${v}</span></li>`).join(''):'<li><span>No readings yet. Start with X1 to X2.</span><span></span></li>';
+  document.querySelectorAll('.ans').forEach(b=>{b.classList.toggle('no',S.wrong.includes(b.dataset.a));b.classList.toggle('yes',S.done&&b.dataset.a===F())});
+  $('#prog').innerHTML=FAULTS.map(f=>`<i class="${solved.includes(f.id)?'d':''}"></i>`).join('')+`<span>${solved.length} of ${FAULTS.length} solved</span>`;
+  $('#hint').disabled=S.hints>=FAULTS[S.fi].hints.length;
+  $('#hinttxt').textContent=S.hints?FAULTS[S.fi].hints.slice(0,S.hints).join(' '):'';
+}
+function update(log){settle();if(log)logReading();render()}
+
+function load(i){
+  Object.assign(S,{fi:i,disc:true,start:false,stop:false,M:false,hand:false,ol:!!FAULTS[i].ol,fuOk:FAULTS[i].fu!==0,blew:0,pfb:(FAULTS[i].pf||[0,0,0]).slice(),pblew:0,lw:Object.keys(LOOSE)[Math.floor(Math.random()*5)],lc:true,lcT:0,max:0,heat:0,red:null,blk:null,next:'red',log:[],wrong:[],hints:0,xray:false,usedX:false,done:false});
+  $('#xray').checked=false;$('#fb').className='fb';$('#fb').textContent='';
+  $('#wonum').textContent='Work order '+(i+1);$('#sym').textContent=FAULTS[i].sym;$('#pick').value=i;update();
+}
+$('#pick').innerHTML=FAULTS.map((f,i)=>`<option value="${i}">Fault ${i+1}</option>`).join('')+'<option value="r">Random unsolved</option>';
+$('#pick').addEventListener('change',e=>{const v=e.target.value;if(v==='r'){const u=FAULTS.map((f,i)=>i).filter(i=>!solved.includes(FAULTS[i].id)&&i!==S.fi);load(u.length?u[Math.floor(Math.random()*u.length)]:Math.floor(Math.random()*FAULTS.length))}else load(+v)});
+
+$('#answers').innerHTML=[['c','Control circuit'],['p','Power circuit and motor']].map(([g,t])=>`<div class="grp">${t}</div><div class="grid2">${ANS.filter(a=>a[2]===g).map(a=>`<button class="ans" data-a="${a[0]}">${a[1]}</button>`).join('')}</div>`).join('');
+$('#answers').addEventListener('click',e=>{const b=e.target.closest('.ans');if(!b||S.done)return;const a=b.dataset.a,fb=$('#fb');
+  if(a===F()){S.done=true;if(!solved.includes(a)){solved.push(a);store.set('mct-solved',solved)}
+    const nxt=FAULTS.findIndex(f=>!solved.includes(f.id));
+    fb.className='fb win';fb.innerHTML=`<b class="good">Found it in ${S.log.length} reading${S.log.length===1?'':'s'}, ${S.wrong.length} wrong guess${S.wrong.length===1?'':'es'}, ${S.hints} hint${S.hints===1?'':'s'}${S.usedX?', live-wire view on':''}.</b><p></p>`+(nxt>=0?`<button class="plain" id="nextf">Next work order</button>`:`<p>All ${FAULTS.length} solved. Pick any fault to practise it again.</p>`);
+    const wy=FAULTS[S.fi].why;fb.querySelector('p').textContent=typeof wy==='function'?wy():wy;
+    const nb=$('#nextf');if(nb)nb.addEventListener('click',()=>load(nxt));
+  }else if(!S.wrong.includes(a)){S.wrong.push(a);fb.className='fb';fb.textContent='Not that one. Each wrong part costs time and money: find the reading that proves it first.'}
+  render()});
+
+$('#tps').addEventListener('click',e=>{const g=e.target.closest('.tp');if(!g)return;const t=g.dataset.t;
+  if(S.next==='red'){S.red=t;S.next='black'}else{S.blk=t;S.next='red'}S.max=0;update(true)});
+$('#tps').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('.tp')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('#clr').addEventListener('click',()=>{S.red=S.blk=null;S.max=0;S.next='red';render()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.m;S.max=0;update(true)}));
+$('#bstart').addEventListener('click',()=>{S.start=!S.start;update(true)});
+$('#bstop').addEventListener('click',()=>{S.stop=!S.stop;update(true)});
+$('#disc').addEventListener('click',()=>{S.disc=!S.disc;if(S.disc)S.hand=false;else{S.lc=true;S.lcT=0}update(true)});
+$('#rpf').addEventListener('click',()=>{if(S.disc)return;S.pfb=[0,0,0];S.pblew=0;S.log.unshift(['Replaced power fuses','New']);update()});
+$('#rfu').addEventListener('click',()=>{if(S.disc)return;S.fuOk=true;S.blew=0;S.log.unshift(['Replaced FU','New']);update()});
+$('#tug').addEventListener('click',()=>{if(S.disc||!S.red)return;const bad=F()==='loose'&&S.red===S.lw;S.log.unshift(['Tug test wire '+S.red+(bad?' (pulls out of '+LOOSE[S.lw].at+')':''),bad?'LOOSE':'Tight']);render()});
+$('#reset').addEventListener('click',()=>{S.ol=false;S.heat=0;update(true)});
+$('#hand').addEventListener('click',()=>{if(!S.disc)S.hand=!S.hand;update(true)});
+$('#hint').addEventListener('click',()=>{S.hints=Math.min(S.hints+1,FAULTS[S.fi].hints.length);render()});
+$('#xray').addEventListener('change',e=>{S.xray=e.target.checked;if(S.xray)S.usedX=true;render()});
+
+const tick=setInterval(()=>{if(F()==='loose'&&S.disc){if(!S.lc){if(--S.lcT<=0){S.lc=true;update(true)}}else if((S.M||S.start)&&Math.random()<.09){S.lc=false;S.lcT=2+Math.floor(Math.random()*4);update(true)}}const{state}=power();if(state==='hum'){S.heat+=.25;if(S.heat>=12){S.ol=true;S.heat=0;update(true);return}render()}else if(S.heat){S.heat=Math.max(0,S.heat-.5);render()}},250);
+
+const start=d=>{load(Number.isInteger(d?.fi)?d.fi:Math.max(0,FAULTS.findIndex(f=>!solved.includes(f.id))))};
+window.claude?.hot?.snapshot?.(()=>({fi:S.fi}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

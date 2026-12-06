@@ -1,0 +1,35 @@
+# Motor Control Trainer
+
+An interactive troubleshooting trainer for new electricians. It simulates a 480 V across-the-line motor starter with a 120 V control circuit and hides one fault per work order. Trainees run the starter, take readings with a virtual meter, and prove what's broken before they name the part.
+
+It's a single HTML file with no build step and no server. Open `index.html` in a browser, or serve it with GitHub Pages.
+
+## What's in it
+
+- **Live schematic:** power circuit (disconnect, fuses F1–F3, contactor, overload, motor) and control ladder (CPT, FU, STOP, START, M coil, M aux seal-in, OL contact), with clickable test points.
+- **Virtual meter:** AC volts, ohms and a 500 V megger, with a MAX reading for catching intermittent faults. Readings come from a circuit model, including voltage backfed through the motor windings when a phase is lost.
+- **Starter panel:** START/STOP (latching, so you can hold one and probe), disconnect, overload reset, push the contactor in by hand, replace the control fuse or power fuses, and tug-test a wire.
+- **Safety built in:** ohms and megger refuse to read while the disconnect is on, and the line side of the disconnect stays live.
+- **13 faults:**
+  1. Control fuse FU blown
+  2. STOP contact stuck open
+  3. START contact won't close
+  4. M auxiliary (seal-in) contact bad
+  5. M coil open
+  6. Overload contact failed open
+  7. Power fuse F2 blown (motor single-phasing)
+  8. Contactor pole L3 burned open
+  9. Motor winding open
+  10. M coil shorted (blows FU on START)
+  11. Control wire 2 grounded (blows FU at power-on)
+  12. Loose wire (intermittent dropouts; location changes every attempt)
+  13. Motor winding grounded to frame (blows F1 when the contactor closes)
+- **Lessons:** how the starter works, a six-step troubleshooting method, what each meter reading means, and safety (NFPA 70E, LOTO, live-dead-live).
+
+Progress is saved in the browser's local storage.
+
+## Simplifications
+
+Voltages are ideal (no meter noise), the coil reads about 14 Ω, a motor ground fault only blows F1, and the trainer can't tell a grounded motor from a grounded feeder cable.
+
+This trainer is practice for reasoning. It doesn't replace supervised time in a real panel.
