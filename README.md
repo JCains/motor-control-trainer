@@ -1,8 +1,10 @@
 # Motor Control Trainer
 
+**[Open the trainer →](https://jcains.github.io/motor-control-trainer/)** (works on phones, tablets and computers; nothing to install)
+
 An interactive troubleshooting trainer for new electricians. It simulates a 480 V across-the-line motor starter with a 120 V control circuit and hides one fault per work order. Trainees run the starter, take readings with a virtual meter, and prove what's broken before they name the part.
 
-It's a single HTML file with no build step and no server. Open `index.html` in a browser, or serve it with GitHub Pages.
+It's a single HTML file with no build step and no server. It's served with GitHub Pages from the `main` branch, or you can open `index.html` directly in a browser.
 
 ## What's in it
 
