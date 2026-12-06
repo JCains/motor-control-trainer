@@ -27,7 +27,7 @@ It's a single HTML file with no build step and no server. It's served with GitHu
 - **Virtual meter:** AC volts, ohms and a 500 V megger, with a MAX reading for catching intermittent faults. Readings come from a circuit model, including voltage backfed through the motor windings when a phase is lost.
 - **Starter panel:** START/STOP or FWD/REV/STOP (latching, so you can hold one and probe), disconnect, overload reset, push the contactor in by hand, replace the control fuse or power fuses, and tug-test a wire.
 - **Safety built in:** ohms and megger refuse to read while the disconnect is on, and the line side of the disconnect stays live.
-- **18 faults.** Across-the-line:
+- **19 faults.** Across-the-line:
   1. Control fuse FU blown
   2. STOP contact stuck open
   3. START contact won't close
@@ -49,6 +49,7 @@ It's a single HTML file with no build step and no server. It's served with GitHu
   16. R coil open (forward works, reverse dead)
   17. R pole on L3 burned open (forward runs, reverse hums)
   18. F interlock jumpered out (straight from forward to reverse shorts L1 to L3 and blows F1 and F3)
+  19. Loose wire (intermittent dropouts in forward, reverse or both, depending on where it is; location changes every attempt)
 - **Lessons:** how the starter works, how forward/reverse and its interlocks work, a six-step troubleshooting method, what each meter reading means, and safety (NFPA 70E, LOTO, live-dead-live).
 
 Progress is saved in the browser's local storage.
