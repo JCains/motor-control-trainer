@@ -54,8 +54,8 @@ svg .tp .ring{fill:none;stroke-width:3.5;display:none}
 svg .tp.r .ring{display:block;stroke:var(--live)}
 svg .tp.k .ring{display:block;stroke:var(--ink)}
 svg .tp .lab{font-size:13px;fill:var(--mute)}
-#coil{fill:var(--bg)}
-#coil.on{fill:color-mix(in srgb,var(--yel) 70%,transparent)}
+.coilc{fill:var(--bg)}
+.coilc.on{fill:color-mix(in srgb,var(--yel) 70%,transparent)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;color:var(--mute);align-items:center}
 .legend label{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--ink);cursor:pointer}
 .legend input{width:20px;height:20px}
@@ -120,7 +120,7 @@ th{font-family:"Barlow Semi Condensed";font-size:16px}
 <body>
 <header class="band top"><div class="wrap">
   <div><h1>Motor control troubleshooting</h1>
-  <p>A 480 V across-the-line starter with a 120 V control circuit has one hidden fault. Run it, put your meter on it, and prove what's broken before you swap a part.</p></div>
+  <p>A 480 V motor starter, across-the-line or forward/reverse, with a 120 V control circuit has one hidden fault. Run it, put your meter on it, and prove what's broken before you swap a part.</p></div>
   <div class="prog" id="prog" aria-label="Faults solved"></div>
 </div></header>
 
@@ -134,9 +134,10 @@ th{font-family:"Barlow Semi Condensed";font-size:16px}
       </div>
       <div class="print" role="group" aria-label="Schematic with test points">
 <svg viewBox="0 0 640 400" id="sch">
+<g id="g-atl">
   <text x="36" y="20">L1</text><text x="86" y="20">L2</text><text x="136" y="20">L3</text>
   <text x="18" y="396" style="font-size:12px;fill:var(--mute)">480 V, 3 phase</text>
-  <g id="pw"></g>
+  <g id="pw-atl"></g>
   <line x1="56" y1="76" x2="172" y2="76" class="sym" stroke-dasharray="4 4"/>
   <text x="176" y="81">DS</text>
   <text x="172" y="204">M</text>
@@ -147,7 +148,7 @@ th{font-family:"Barlow Semi Condensed";font-size:16px}
   <rect x="390" y="24" width="80" height="26" rx="3" class="sym"/>
   <text x="430" y="42" text-anchor="middle">CPT</text>
   <text x="430" y="16" text-anchor="middle" style="font-size:12px;fill:var(--mute)">480 : 120 V, fed from A1 · A2</text>
-  <g id="cw"></g>
+  <g id="cw-atl"></g>
   <rect x="244" y="70" width="12" height="30" class="sym" style="fill:var(--bg)"/>
   <text x="238" y="90" text-anchor="end">FU</text>
   <circle cx="284" cy="170" r="3" class="sym"/><circle cx="316" cy="170" r="3" class="sym"/>
@@ -158,13 +159,46 @@ th{font-family:"Barlow Semi Condensed";font-size:16px}
   <text x="390" y="140" text-anchor="middle">START</text>
   <line x1="384" y1="220" x2="384" y2="240" class="sym"/><line x1="396" y1="220" x2="396" y2="240" class="sym"/>
   <text x="390" y="258" text-anchor="middle">M aux</text>
-  <circle id="coil" cx="480" cy="170" r="15" class="sym"/>
+  <circle data-coil="M" class="sym coilc" cx="480" cy="170" r="15"/>
   <text x="480" y="175" text-anchor="middle">M</text>
   <line x1="545" y1="160" x2="545" y2="180" class="sym"/><line x1="557" y1="160" x2="557" y2="180" class="sym"/><line x1="539" y1="182" x2="563" y2="158" class="sym"/>
   <text x="551" y="150" text-anchor="middle">OL</text>
   <path d="M596 232h28M601 238h18M606 244h8" class="sym"/>
   <text x="250" y="300" style="font-size:13px;fill:var(--mute)">Contacts shown in their normal, de-energized state.</text>
   <text x="250" y="318" style="font-size:13px;fill:var(--mute)">Click any dot to place a meter lead.</text>
+
+</g>
+<g id="g-fr" style="display:none">
+  <text x="26" y="20">L1</text><text x="66" y="20">L2</text><text x="106" y="20">L3</text>
+  <text x="18" y="414" style="font-size:12px;fill:var(--mute)">480 V, 3 phase</text>
+  <g id="pw-fr"></g>
+  <line x1="44" y1="76" x2="150" y2="76" class="sym" stroke-dasharray="4 4"/><text x="154" y="81">DS</text>
+  <text x="134" y="211">F</text><text x="244" y="211">R</text><text x="132" y="279">OL</text>
+  <circle cx="80" cy="362" r="26" class="sym" style="fill:var(--bg)"/><text x="80" y="367" text-anchor="middle">MTR</text>
+  <path d="M106 362H130V380M118 380h24M123 386h14M128 392h4" class="sym"/>
+  <rect x="450" y="22" width="80" height="26" rx="3" class="sym"/><text x="490" y="40" text-anchor="middle">CPT</text>
+  <text x="490" y="14" text-anchor="middle" style="font-size:12px;fill:var(--mute)">480 : 120 V, fed from A1 · A2</text>
+  <g id="cw-fr"></g>
+  <rect x="294" y="70" width="12" height="30" class="sym" style="fill:var(--bg)"/><text x="288" y="90" text-anchor="end">FU</text>
+  <circle cx="330" cy="150" r="3" class="sym"/><circle cx="362" cy="150" r="3" class="sym"/>
+  <path d="M326 157H366M346 157V136M338 136H354" class="sym"/><text x="346" y="128" text-anchor="middle">STOP</text>
+  <circle cx="410" cy="150" r="3" class="sym"/><circle cx="442" cy="150" r="3" class="sym"/>
+  <path d="M406 140H446M426 140V128M418 128H434" class="sym"/><text x="426" y="120" text-anchor="middle">FWD</text>
+  <circle cx="410" cy="250" r="3" class="sym"/><circle cx="442" cy="250" r="3" class="sym"/>
+  <path d="M406 240H446M426 240V228M418 228H434" class="sym"/><text x="426" y="221" text-anchor="middle">REV</text>
+  <path d="M422 187V203M434 187V203M422 287V303M434 287V303" class="sym"/>
+  <text x="428" y="183" text-anchor="middle" style="font-size:13px">F</text><text x="428" y="283" text-anchor="middle" style="font-size:13px">R</text>
+  <path d="M490 140V160M502 140V160M484 162L508 138M490 240V260M502 240V260M484 262L508 238" class="sym"/>
+  <text x="496" y="131" text-anchor="middle" style="font-size:13px">R</text><text x="496" y="231" text-anchor="middle" style="font-size:13px">F</text>
+  <circle data-coil="F" class="sym coilc" cx="560" cy="150" r="15"/><text x="560" y="155" text-anchor="middle">F</text>
+  <circle data-coil="R" class="sym coilc" cx="560" cy="250" r="15"/><text x="560" y="255" text-anchor="middle">R</text>
+  <line x1="560" y1="167" x2="560" y2="233" class="sym" stroke-dasharray="3 4"/>
+  <path d="M620 140V160M632 140V160M614 162L638 138" class="sym"/><text x="626" y="131" text-anchor="middle">OL</text>
+  <path d="M676 222h28M681 228h18M686 234h8" class="sym"/>
+  <text x="300" y="350" style="font-size:13px;fill:var(--mute)">Contacts shown in their normal, de-energized state.</text>
+  <text x="300" y="368" style="font-size:13px;fill:var(--mute)">Dashed line between coils: mechanical interlock.</text>
+  <text x="300" y="386" style="font-size:13px;fill:var(--mute)">Click any dot to place a meter lead.</text>
+</g>
   <g id="tps"></g>
 </svg>
       </div>
@@ -183,22 +217,19 @@ th{font-family:"Barlow Semi Condensed";font-size:16px}
     </section>
 
     <section class="card ctl">
-      <h3>Starter panel</h3>
-      <div class="btns">
-        <button class="pb go" id="bstart" aria-pressed="false">START</button>
-        <button class="pb st" id="bstop" aria-pressed="false">STOP</button>
-      </div>
+      <h3 id="ptitle">Starter panel</h3>
+      <div class="btns" id="pbs"></div>
       <p style="font-size:14px;color:var(--mute);margin:8px 0 10px">Buttons latch here so you can hold one and probe. Click again to let go.</p>
       <div class="btns">
         <button class="plain lever" id="disc" aria-pressed="true">Disconnect: ON</button>
         <button class="plain" id="reset">OL reset</button>
-        <button class="plain" id="hand" aria-pressed="false" disabled>Push contactor in by hand</button>
+        <span id="hands" style="display:contents"></span>
         <button class="plain" id="rfu" disabled>Replace FU</button>
         <button class="plain" id="rpf" disabled>Replace power fuses</button>
         <button class="plain" id="tug" disabled>Tug-test wire at red lead</button>
       </div>
       <dl class="stat">
-        <dt>Contactor</dt><dd id="sM"></dd>
+        <dt id="sMl">Contactor</dt><dd id="sM"></dd>
         <dt>Motor</dt><dd id="sMot"></dd>
         <dt>Overload</dt><dd id="sOL"></dd>
         <dt>Control fuse</dt><dd id="sFU"></dd>
@@ -228,6 +259,16 @@ th{font-family:"Barlow Semi Condensed";font-size:16px}
         <li>Press START: current flows X1 → FU → STOP (closed) → START → M coil → OL contact → X2. The coil pulls the contactor in.</li>
         <li>The M auxiliary contact closes with it and bypasses START. That's the seal-in, so the motor keeps running after you let go.</li>
         <li>Press STOP, or let the overload trip, and the coil circuit opens. The contactor drops out and the seal-in opens with it.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>How forward/reverse works</h2>
+      <ol class="steps">
+        <li>Two contactors share the fuses, overload and motor. F connects L1, L2, L3 to T1, T2, T3. R swaps L1 and L3 (L1 to T3, L3 to T1), which reverses rotation.</li>
+        <li>If F and R ever close together, L1 and L3 are shorted through the contacts: a bolted phase-to-phase fault.</li>
+        <li>Electrical interlock: each rung has the other contactor's normally closed aux in series. While F is in, the reverse rung is open, so you press STOP before changing direction.</li>
+        <li>Mechanical interlock: a lever between the contactors physically stops both closing. Keep both; never jumper one out.</li>
+        <li>Compare directions. If one direction works, everything they share is good, and the fault is in a part only the dead direction uses.</li>
       </ol>
     </div>
     <div>
@@ -281,7 +322,8 @@ th{font-family:"Barlow Semi Condensed";font-size:16px}
 <script>
 {
 const $=s=>document.querySelector(s);
-const ANS=[['fu','Control fuse FU','c'],['stop','STOP button','c'],['start','START button','c'],['seal','M aux (seal-in)','c'],['coil','M coil open','c'],['scoil','M coil shorted','c'],['gnd','Wire grounded','c'],['loose','Loose wire','c'],['ol','Overload contact','c'],['f1','Fuse F1','p'],['f2','Fuse F2','p'],['f3','Fuse F3','p'],['m1','M pole L1','p'],['m2','M pole L2','p'],['m3','M pole L3','p'],['mot','Motor winding open','p'],['mgnd','Motor grounded','p']];
+const ANS={atl:[['fu','Control fuse FU','c'],['stop','STOP button','c'],['start','START button','c'],['seal','M aux (seal-in)','c'],['coil','M coil open','c'],['scoil','M coil shorted','c'],['gnd','Wire grounded','c'],['loose','Loose wire','c'],['ol','Overload contact','c'],['f1','Fuse F1','p'],['f2','Fuse F2','p'],['f3','Fuse F3','p'],['m1','M pole L1','p'],['m2','M pole L2','p'],['m3','M pole L3','p'],['mot','Motor winding open','p'],['mgnd','Motor grounded','p']],
+ fr:[['fu','Control fuse FU','c'],['stop','STOP button','c'],['fwd','FWD button','c'],['rev','REV button','c'],['sealF','F seal-in','c'],['sealR','R seal-in','c'],['ilR','R interlock (FWD rung)','c'],['ilF','F interlock (REV rung)','c'],['coilF','F coil','c'],['coilR','R coil','c'],['ol','Overload contact','c'],['f1','Fuse F1','p'],['f2','Fuse F2','p'],['f3','Fuse F3','p'],['fp1','F pole L1','p'],['fp2','F pole L2','p'],['fp3','F pole L3','p'],['r1','R pole L1','p'],['r2','R pole L2','p'],['r3','R pole L3','p'],['mot','Motor winding','p']]};
 const FAULTS=[
  {id:'fu',fu:0,sym:'Conveyor 3 is dead. The operator pressed START: no click from the starter, nothing moves. The disconnect is on.',hints:['Prove control power first: leads on X1 and X2.','X1 to X2 is good. Hold START, then measure 1 to X2 and across the fuse (X1 to 1).'],why:'Hold START and measure across FU (X1 to 1): 120 V. A good fuse drops almost nothing, so full voltage across it means it\'s open. Locked out, X1 to 1 reads OL. Before you replace it, check for a reason it blew: the coil should read about 14 Ω and no wire number except X2 should read 0 Ω to ground. Here they test clean, so this fuse simply failed.'},
  {id:'stop',sym:'Mixer won\'t start. It quit mid-shift right after someone hit the STOP button hard.',hints:['Control power good? Hold START, black lead on X2, and walk the red lead along the rung: 1, 2, 3.','Voltage at 1 but none at 2 means the open is between them.'],why:'With START held, 1 to X2 reads 120 V but 2 to X2 reads 0 V, and across STOP (1 to 2) you get the full 120 V. STOP is normally closed and should drop about 0 V. Locked out, 1 to 2 reads OL with the button released. Replace the contact block.'},
@@ -296,57 +338,86 @@ const FAULTS=[
  {id:'gnd',fu:0,sym:'Packaging line: put a new control fuse in, turn the disconnect on, and it blows instantly. Nobody touched START.',hints:['FU blows with no button pressed, so look at what\'s energized at rest: X1, 1 and 2.','Lock out and measure each wire number to G. X2 should read 0 Ω; 1 and 2 should read OL. Try holding STOP while you measure.'],why:'Locked out, 1 to G and 2 to G both read about 0 Ω. Hold STOP and 1 to G goes to OL while 2 to G stays at 0 Ω, so wire 2 is touching ground. X2 is bonded to ground, so that\'s a dead short across the CPT the moment power comes on. Look for nicked insulation where the wire runs past the door hinge or a sharp knockout, and replace the wire.'},
  {id:'loose',sym:'Conveyor drops out at random, sometimes twice a minute, then starts fine again. It\'s worse when the press next to it is running.',hints:['Random dropouts with no trip flag point at a connection. Hold START, put your leads across one section of the rung, and watch MAX. Then move to the next section.','Where MAX jumps to 120 V, the circuit is opening between those two points. Lock out and tug-test the wires there.'],why:()=>{const w=LOOSE[S.lw];return `With START held, ${w.pair} sits at about 0 V and then jumps to 120 V for a moment: the circuit is opening right there. Nothing trips and every part reads fine in Ω at rest, which fools people. Locked out, a tug test on wire ${S.lw} pulls it out of ${w.at}. Re-terminate it, torque the screw to spec, and tug-test its neighbours.`}},
  {id:'mgnd',ol:1,pf:[1,0,0],sym:'Well pump hums and trips the overload. Maintenance found F1 blown, replaced it, and it blew again the moment the pump started.',hints:['A fuse that blows the instant the contactor closes points downstream of the contactor: the motor leads or the motor.','Lock out and test each T lead to G at the motor frame, in Ω and then with the megger. Good insulation reads OL in Ω and over 2000 MΩ on the megger.'],why:'F1 blows the instant the contactor closes, so the short is past the contactor. Locked out, T1 to the motor frame reads about 0.4 Ω, and the megger reads 0.00 MΩ instead of over 2000 MΩ: the insulation has broken down to the frame. T2 and T3 read low to ground as well, through the windings. Lift the leads at the motor\'s terminal box and test again to tell the motor from the cable. Then replace the fuses only after the motor is repaired.'},
+ {id:'ilR',k:'fr',sym:'Conveyor runs in reverse but not forward. Press FWD and nothing happens: no click.',hints:['Reverse runs, so control power, STOP, the overload and the motor are all fine. The fault is in a part only forward uses. Hold FWD.','Black lead on X2, walk the red lead along the forward rung: 2, 3, 4.'],why:'With FWD held, 3 to X2 reads 120 V but 4 to X2 reads 0 V, and across the R interlock (3 to 4) you get the full 120 V. That contact is normally closed and opens only when R pulls in, so it should read about 0 V. Locked out with R out, 3 to 4 reads OL. Replace the R auxiliary contact block.'},
+ {id:'sealF',k:'fr',sym:'Hoist runs forward only while the operator holds FWD. Reverse starts and keeps running on its own.',hints:['Reverse seals in, so STOP and the overload are fine. What keeps F energized after FWD is released?','Lock out, push F in by hand, and check the F seal-in contact (2 to 3) in Ω.'],why:'Forward drops the moment FWD is released, so current isn\'t getting through the F seal-in contact from 2 to 3. Reverse seals in fine, which clears everything the two directions share. Locked out with F pushed in by hand, 2 to 3 should read about 0 Ω. It reads OL: replace the F auxiliary contact.'},
+ {id:'coilR',k:'fr',sym:'Mixer runs forward fine. Press REV and nothing happens. No click from either contactor.',hints:['Forward works, so the fault is in a part only reverse uses. Hold REV and measure along the reverse rung.','With REV held, measure across the R coil: 7 to 5.'],why:'With REV held, 6 and 7 read 120 V to X2, and across the R coil (7 to 5) you read the full 120 V, but R doesn\'t pull in. The voltage is at the coil, so the coil is open. Locked out, 7 to 5 reads OL instead of about 14 Ω. Replace the coil.'},
+ {id:'r3',k:'fr',ol:1,sym:'Conveyor runs forward fine. In reverse the motor hums, then the overload trips.',hints:['Forward runs, so the supply, fuses and motor are good. Only the R contacts are different in reverse.','R connects B1 to T3, B2 to T2 and B3 to T1. Put your leads across each R pole, then reset and run it in reverse.'],why:'Forward runs, which clears the fuses, the overload and the motor. In reverse, R connects L1 to T3 and L3 to T1 to swap rotation. With R pulled in, B3 to T1 reads about 416 V across a pole that should be closed. The motor backfeeds T1, so it isn\'t dead, just wrong. Locked out with R pushed in by hand, B3 to T1 reads OL. Replace R\'s contacts.'},
+ {id:'ilF',k:'fr',pf:[1,0,1],sym:'The operator went straight from forward to reverse without pressing STOP. There was a bang. Now F1 and F3 are blown and it won\'t run either way.',hints:['Going straight from forward to reverse should do nothing, because the F interlock in the reverse rung holds R out while F is in. Why didn\'t it?','Lock out, push F in by hand, and measure across the F interlock in the reverse rung: 6 to 7. It should read OL.'],why:'With F pushed in by hand, 6 to 7 reads about 0 Ω: the F interlock in the reverse rung isn\'t opening (someone jumpered a bad contact). So R pulled in while F was still in, and the two contactors shorted L1 to L3. Replace the contact, remove the jumper, check the mechanical interlock, prove both interlocks open, and only then replace F1 and F3. Never jumper out an interlock.'}
 ];
-// test points: id, x, y, label x offset, label y offset, anchor
-const TP=[];
-['1','2','3'].forEach((n,i)=>{const x=50+i*50;[['L',42],['A',108],['B',176],['T',290]].forEach(([p,y])=>TP.push({id:p+n,x,y,lx:10,ly:5,a:'start'}))});
-TP.push({id:'X1',x:250,y:52,lx:-10,ly:5,a:'end'},{id:'1',x:250,y:135,lx:-10,ly:5,a:'end'},{id:'2',x:345,y:170,lx:-8,ly:22,a:'end'},{id:'3',x:440,y:170,lx:8,ly:22,a:'start'},{id:'4',x:520,y:170,lx:0,ly:24,a:'middle'},{id:'X2',x:610,y:105,lx:12,ly:5,a:'start'},{id:'G',x:610,y:212,lx:12,ly:5,a:'start'},{id:'MG',x:152,y:352,lx:10,ly:5,a:'start'});
-// wire segments: node, path
-const PW=[];
-[0,1,2].forEach(i=>{const x=50+i*50,n=i+1;PW.push(['L'+n,`M${x} 28V62`],['A'+n,`M${x} 90V125`],['B'+n,`M${x} 160V192`],['T'+n,`M${x} 204V238M${x} 262V318`])});
-PW.push(['T1','M50 318L78 338'],['T2','M100 318V324'],['T3','M150 318L122 338']);
-const CW=[['X1','M390 38H250V70'],['1','M250 100V170H281'],['2','M319 170H371M345 170V230H384'],['3','M409 170H465M396 230H440V170'],['4','M495 170H545'],['X2','M557 170H610V38H470M610 170V232']];
-const sym=[0,1,2].map(i=>{const x=50+i*50;return `<line x1="${x}" y1="62" x2="${x+14}" y2="88" class="sym"/><circle cx="${x}" cy="62" r="2.5" class="sym"/><circle cx="${x}" cy="90" r="2.5" class="sym"/><rect x="${x-6}" y="125" width="12" height="35" class="sym" style="fill:var(--bg)"/><text x="${x+9}" y="150" style="font-size:12px">F${i+1}</text><line x1="${x-10}" y1="192" x2="${x+10}" y2="192" class="sym"/><line x1="${x-10}" y1="204" x2="${x+10}" y2="204" class="sym"/><path d="M${x} 238l6 4-12 8 12 8-6 4" class="sym"/>`}).join('');
-$('#pw').innerHTML=PW.map(([n,d])=>`<path class="w" data-n="${n}" d="${d}"/>`).join('')+sym;
-$('#cw').innerHTML=CW.map(([n,d])=>`<path class="w" data-n="${n}" d="${d}"/>`).join('');
-$('#tps').innerHTML=TP.map(t=>`<g class="tp" data-t="${t.id}" tabindex="0" role="button" aria-label="Test point ${t.id}"><circle cx="${t.x}" cy="${t.y}" r="16" fill="transparent"/><circle class="ring" cx="${t.x}" cy="${t.y}" r="10"/><circle class="dot" cx="${t.x}" cy="${t.y}" r="5.5"/><text class="lab" x="${t.x+t.lx}" y="${t.y+t.ly}" text-anchor="${t.a}">${t.id}</text></g>`).join('');
+// ---- drawing data for both starters
+const P3=[0,1,2];
+const tpl=(id,x,y,lx,ly,a)=>({id,x,y,lx,ly,a});
+const atlTP=[];P3.forEach(i=>{const x=50+i*50;[['L',42],['A',108],['B',176],['T',290]].forEach(([p,y])=>atlTP.push(tpl(p+(i+1),x,y,10,5,'start')))});
+atlTP.push(tpl('X1',250,52,-10,5,'end'),tpl('1',250,135,-10,5,'end'),tpl('2',345,170,-8,22,'end'),tpl('3',440,170,8,22,'start'),tpl('4',520,170,0,24,'middle'),tpl('X2',610,105,12,5,'start'),tpl('G',610,212,12,5,'start'),tpl('MG',152,352,10,5,'start'));
+const atlPW=[];P3.forEach(i=>{const x=50+i*50,n=i+1;atlPW.push(['L'+n,`M${x} 28V62`],['A'+n,`M${x} 90V125`],['B'+n,`M${x} 160V192`],['T'+n,`M${x} 204V238M${x} 262V318`])});
+atlPW.push(['T1','M50 318L78 338'],['T2','M100 318V324'],['T3','M150 318L122 338']);
+const atlCW=[['X1','M390 38H250V70'],['1','M250 100V170H281'],['2','M319 170H371M345 170V230H384'],['3','M409 170H465M396 230H440V170'],['4','M495 170H545'],['X2','M557 170H610V38H470M610 170V232']];
+const atlSym=P3.map(i=>{const x=50+i*50;return `<line x1="${x}" y1="62" x2="${x+14}" y2="88" class="sym"/><circle cx="${x}" cy="62" r="2.5" class="sym"/><circle cx="${x}" cy="90" r="2.5" class="sym"/><rect x="${x-6}" y="125" width="12" height="35" class="sym" style="fill:var(--bg)"/><text x="${x+9}" y="150" style="font-size:12px">F${i+1}</text><line x1="${x-10}" y1="192" x2="${x+10}" y2="192" class="sym"/><line x1="${x-10}" y1="204" x2="${x+10}" y2="204" class="sym"/><path d="M${x} 238l6 4-12 8 12 8-6 4" class="sym"/>`}).join('');
+const PX=[40,80,120],QX=[170,200,230],RMAP=[2,1,0];
+const frTP=[];P3.forEach(i=>{[['L',42],['A',105],['B',160],['T',300]].forEach(([p,y])=>frTP.push(tpl(p+(i+1),PX[i],y,9,5,'start')))});
+frTP.push(tpl('X1',300,52,-10,5,'end'),tpl('1',300,122,-10,5,'end'),tpl('2',390,150,-8,22,'end'),tpl('3',470,150,-8,22,'end'),tpl('4',523,150,0,24,'middle'),tpl('5',600,200,10,5,'start'),tpl('6',470,250,-8,22,'end'),tpl('7',523,250,0,24,'middle'),tpl('X2',690,110,10,5,'start'),tpl('G',690,205,10,5,'start'),tpl('MG',130,362,10,5,'start'));
+const frPW=[];P3.forEach(i=>{const x=PX[i],n=i+1,ty=176+6*i;frPW.push(['L'+n,`M${x} 28V62`],['A'+n,`M${x} 90V120`],['B'+n,`M${x} 150V200M${x} ${ty}H${QX[i]}V200`],['T'+n,`M${x} 212V262M${x} 286V318`])});
+P3.forEach(s=>{const d=RMAP[s],oy=228+8*s;frPW.push(['T'+(d+1),`M${QX[s]} 212V${oy}H${PX[d]}`])});
+frPW.push(['T1','M40 318L62 344'],['T2','M80 318V336'],['T3','M120 318L98 344']);
+const frCW=[['X1','M450 38H300V70'],['1','M300 100V150H327'],['2','M365 150H407M390 150V295H422M390 195H422M390 250H407'],['3','M445 150H490M434 195H470V150'],['4','M502 150H545'],['5','M575 150H620M600 150V250H575'],['6','M445 250H490M434 295H470V250'],['7','M502 250H545'],['X2','M632 150H690V38H530M690 150V222']];
+const frSym=P3.map(i=>{const x=PX[i],q=QX[i],ty=176+6*i,d=RMAP[i],oy=228+8*i;return `<line x1="${x}" y1="62" x2="${x+12}" y2="88" class="sym"/><circle cx="${x}" cy="62" r="2.5" class="sym"/><circle cx="${x}" cy="90" r="2.5" class="sym"/><rect x="${x-6}" y="120" width="12" height="30" class="sym" style="fill:var(--bg)"/><text x="${x+9}" y="140" style="font-size:12px">F${i+1}</text><path d="M${x-9} 200H${x+9}M${x-9} 212H${x+9}M${q-9} 200H${q+9}M${q-9} 212H${q+9}M${x} 262l5 4-10 8 10 8-5 4" class="sym"/><circle cx="${x}" cy="${ty}" r="2.5" style="fill:var(--ink)"/><circle cx="${PX[d]}" cy="${oy}" r="2.5" style="fill:var(--ink)"/>`}).join('');
+const wires=(cw,pw)=>a=>a.map(([n,d])=>`<path class="w" data-n="${n}" d="${d}"/>`).join('');
+$('#pw-atl').innerHTML=wires()(atlPW)+atlSym;$('#cw-atl').innerHTML=wires()(atlCW);
+$('#pw-fr').innerHTML=wires()(frPW)+frSym;$('#cw-fr').innerHTML=wires()(frCW);
 
 const LOOSE={'1':{pair:'X1 to 1',at:'the bottom of the FU fuse holder',edge:'fu'},'2':{pair:'1 to 2',at:'the STOP button terminal',edge:'stop'},'3':{pair:'2 to 3',at:'the coil terminal',edge:'w3'},'4':{pair:'4 to X2',at:'the OL terminal',edge:'ol'},'X2':{pair:'4 to X2',at:'the terminal block on the OL side',edge:'ol'}};
 const lo=e=>F()==='loose'&&!S.lc&&LOOSE[S.lw].edge===e;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let solved=store.get('mct-solved',[]);
-const S={fi:0,disc:true,start:false,stop:false,M:false,hand:false,ol:false,pfb:[0,0,0],fuOk:true,lc:true,lcT:0,max:0,heat:0,mode:'V',red:null,blk:null,next:'red',log:[],wrong:[],hints:0,xray:false,done:false};
+const S={fi:0,kind:'',disc:true,pb:{},K:{},hand:'',ol:false,pfb:[0,0,0],fuOk:true,lc:true,lcT:0,max:0,heat:0,mode:'V',red:null,blk:null,next:'red',log:[],wrong:[],hints:0,xray:false,done:false};
 const F=()=>FAULTS[S.fi].id;
+const cl=k=>!!S.K[k]||S.hand===k;
 const PH=[0,-120,120].map(d=>[277*Math.cos(d*Math.PI/180),277*Math.sin(d*Math.PI/180)]);
+const KD={
+ atl:{name:'Across-the-line starter',view:'0 0 640 400',minw:560,tp:atlTP,ks:['M'],poles:{M:[[0,0],[1,1],[2,2]]},nodes:['X1','1','2','3','4','X2','G'],
+  sw:()=>{const f=F(),p=S.pb;return[['X1','1',S.fuOk&&!lo('fu'),.05],['1','2',!p.stop&&f!=='stop'&&!lo('stop'),.05],['2','3',!!p.start&&f!=='start'&&!lo('w3'),.05],['2','3',cl('M')&&f!=='seal'&&!lo('w3'),.05],['4','X2',!S.ol&&f!=='ol'&&!lo('ol'),.05],['X2','G',true,.05],['2','G',f==='gnd',.05],['3','4',f==='scoil',.3]]},
+  coils:()=>[{k:'M',a:'3',b:'4',ok:F()!=='coil'&&F()!=='scoil'}],
+  pole:(k,s)=>F()==='m'+(s+1),
+  pbs:[['start','START','go'],['stop','STOP','st']],hands:[['M','contactor']]},
+ fr:{name:'Forward/reverse starter',view:'0 0 720 420',minw:620,tp:frTP,ks:['F','R'],poles:{F:[[0,0],[1,1],[2,2]],R:[[0,2],[1,1],[2,0]]},nodes:['X1','1','2','3','4','5','6','7','X2','G'],
+  sw:()=>{const f=F(),p=S.pb;return[['X1','1',S.fuOk,.05],['1','2',!p.stop&&f!=='stop',.05],['2','3',!!p.fwd&&f!=='fwd',.05],['2','3',cl('F')&&f!=='sealF',.05],['3','4',!cl('R')&&f!=='ilR',.05],['2','6',!!p.rev&&f!=='rev',.05],['2','6',cl('R')&&f!=='sealR',.05],['6','7',!cl('F')||f==='ilF',.05],['5','X2',!S.ol&&f!=='ol',.05],['X2','G',true,.05]]},
+  coils:()=>[{k:'F',a:'4',b:'5',ok:F()!=='coilF'},{k:'R',a:'7',b:'5',ok:F()!=='coilR'}],
+  pole:(k,s)=>F()===(k==='F'?'fp':'r')+(s+1),
+  pbs:[['fwd','FWD','go'],['rev','REV','go'],['stop','STOP','st']],hands:[['F','F'],['R','R']]}
+};
+const K=()=>KD[S.kind];
 
 function uf(edges){const p={};const f=x=>{if(p[x]===undefined)p[x]=x;return p[x]===x?x:(p[x]=f(p[x]))};edges.forEach(([a,b])=>{p[f(a)]=f(b)});return f}
-function ctrlSw(){const f=F(),cl=S.M||S.hand;return[['X1','1',S.fuOk&&!lo('fu'),.05],['1','2',!S.stop&&f!=='stop'&&!lo('stop'),.05],['2','3',S.start&&f!=='start'&&!lo('w3'),.05],['2','3',cl&&f!=='seal'&&!lo('w3'),.05],['4','X2',!S.ol&&f!=='ol'&&!lo('ol'),.05],['X2','G',true,.05],['2','G',f==='gnd',.05],['3','4',f==='scoil',.3]]}
-const coilOk=()=>F()!=='coil'&&F()!=='scoil'
 function ctrl(){
-  const sw=ctrlSw(),r=uf(sw.filter(s=>s[2]));const lab={},coil=coilOk();
-  if(S.disc&&r('X1')===r('X2'))return{short:true,lab:()=>null,en:false};
+  const kd=K(),r=uf(kd.sw().filter(s=>s[2]));const lab={};
+  if(S.disc&&r('X1')===r('X2'))return{short:true,lab:()=>null,en:{}};
   if(S.disc){lab[r('X1')]='H';lab[r('X2')]='N'}
-  const a=r('3'),b=r('4');
-  if(coil&&a!==b)for(let k=0;k<2;k++){if(lab[a]&&!lab[b])lab[b]=lab[a];if(lab[b]&&!lab[a])lab[a]=lab[b]}
-  const en=coil&&a!==b&&lab[a]&&lab[b]&&lab[a]!==lab[b];
-  return{lab:n=>lab[r(n)]||null,en:!!en};
+  const cs=kd.coils();
+  for(let k=0;k<4;k++)cs.forEach(c=>{if(!c.ok)return;const a=r(c.a),b=r(c.b);if(a===b)return;if(lab[a]&&!lab[b])lab[b]=lab[a];else if(lab[b]&&!lab[a])lab[a]=lab[b]});
+  const en={};cs.forEach(c=>{const a=r(c.a),b=r(c.b);en[c.k]=c.ok&&a!==b&&!!lab[a]&&!!lab[b]&&lab[a]!==lab[b]});
+  return{lab:n=>lab[r(n)]||null,en};
 }
 function power(){
-  const f=F(),cl=S.M||S.hand,P={},bf={};
-  for(let i=0;i<3;i++){const n=i+1,L=PH[i],A=S.disc?L:null,B=A&&!S.pfb[i]?A:null,T=B&&cl&&f!=='m'+n?B:null;P['L'+n]=L;P['A'+n]=A;P['B'+n]=B;P['T'+n]=T}
+  const f=F(),kd=K(),P={},bf={},src={};
+  P3.forEach(i=>{const n=i+1,L=PH[i],A=S.disc?L:null;P['L'+n]=L;P['A'+n]=A;P['B'+n]=A&&!S.pfb[i]?A:null;P['T'+n]=null});
   P.MG=[0,0];
-  const wind=[0,1,2].map(i=>!(f==='mot'&&i===1));let state='stopped';
-  if(cl&&S.disc){
-    const live=[0,1,2].filter(i=>P['T'+(i+1)]);
+  kd.ks.forEach(k=>{if(!cl(k))return;kd.poles[k].forEach(([s,d])=>{if(kd.pole(k,s))return;(src[d]=src[d]||[]).push(s);if(P['B'+(s+1)]&&!P['T'+(d+1)])P['T'+(d+1)]=P['B'+(s+1)]})});
+  const wind=P3.map(i=>!(f==='mot'&&i===1));let state='stopped';
+  if(kd.ks.some(cl)&&S.disc){
+    const live=P3.filter(i=>P['T'+(i+1)]);
     if(live.length===3&&wind.every(Boolean))state='run';else if(live.length>=2)state='hum';
     const fed=live.filter(i=>wind[i]);
-    if(fed.length>=2){const star=[fed.reduce((s,i)=>s+P['T'+(i+1)][0],0)/fed.length,fed.reduce((s,i)=>s+P['T'+(i+1)][1],0)/fed.length];
-      [0,1,2].forEach(i=>{const n=i+1;if(!P['T'+n]&&wind[i]){const v=f==='mgnd'&&i===0?[0,0]:star;P['T'+n]=v;bf['T'+n]=1;if(!P['B'+n]&&f!=='m'+n){P['B'+n]=v;bf['B'+n]=1}}})}
+    if(fed.length>=2){const star=[0,1].map(j=>fed.reduce((s,i)=>s+P['T'+(i+1)][j],0)/fed.length);
+      P3.forEach(d=>{const n=d+1;if(!P['T'+n]&&wind[d]){const v=f==='mgnd'&&d===0?[0,0]:star;P['T'+n]=v;bf['T'+n]=1;(src[d]||[]).forEach(s=>{if(!P['B'+(s+1)]){P['B'+(s+1)]=v;bf['B'+(s+1)]=1}})}})}
   }
-  return{P,bf,state};
+  return{P,bf,state,dir:cl('R')&&!cl('F')?'reverse':'forward'};
 }
-function settle(){for(let k=0;k<8;k++){const c=ctrl();if(c.short){S.fuOk=false;S.blew=1;continue}if(c.en===S.M)break;S.M=c.en}
-  if(F()==='mgnd'&&S.disc&&(S.M||S.hand)&&!S.pfb[0]){S.pfb[0]=1;S.pblew=1}}
+function settle(){const kd=K();
+  for(let k=0;k<10;k++){const c=ctrl();if(c.short){S.fuOk=false;S.blew=1;continue}
+    let ch=false;kd.ks.forEach(x=>{if(c.en[x]!==!!S.K[x]){S.K[x]=c.en[x];ch=true}});
+    if(S.kind==='fr'&&S.disc&&cl('F')&&cl('R'))[0,2].forEach(i=>{if(!S.pfb[i]){S.pfb[i]=1;S.pblew=1}});
+    if(!ch)break}
+  if(F()==='mgnd'&&S.disc&&cl('M')&&!S.pfb[0]){S.pfb[0]=1;S.pblew=1}}
 function reff(nodes,edges,a,b){
   if(a===b)return 0;const adj={};nodes.forEach(n=>adj[n]=[]);edges.forEach(([p,q])=>{adj[p].push(q);adj[q].push(p)});
   const seen=new Set([a]),st=[a];while(st.length){const n=st.pop();for(const m of adj[n])if(!seen.has(m)){seen.add(m);st.push(m)}}
@@ -367,31 +438,34 @@ function measure(){
   }
   if(S.disc)return{v:'LIVE',n:'Voltage present. Disconnect off and lock out before using Ω or the megger',warn:1};
   if(/^L/.test(a)||/^L/.test(b))return{v:'LIVE',n:'Line side of the disconnect is still 480 V',warn:1};
-  const f=F(),cl=S.M||S.hand;let R;
-  if(isP(a)){const E=[];if(f==='mgnd')E.push(['T1','MG',.4]);for(let i=1;i<=3;i++){if(!S.pfb[i-1])E.push(['A'+i,'B'+i,.05]);if(cl&&f!=='m'+i)E.push(['B'+i,'T'+i,.05]);if(!(f==='mot'&&i===2))E.push(['T'+i,'S',1.2])}
+  const f=F(),kd=K();let R;
+  if(isP(a)){const E=[];if(f==='mgnd')E.push(['T1','MG',.4]);
+    P3.forEach(i=>{const n=i+1;if(!S.pfb[i])E.push(['A'+n,'B'+n,.05]);if(!(f==='mot'&&i===1))E.push(['T'+n,'S',1.2])});
+    kd.ks.forEach(k=>{if(cl(k))kd.poles[k].forEach(([s,d])=>{if(!kd.pole(k,s))E.push(['B'+(s+1),'T'+(d+1),.05])})});
     R=reff(['A1','A2','A3','B1','B2','B3','T1','T2','T3','S','MG'],E,a,b)}
-  else{const E=ctrlSw().filter(s=>s[2]).map(s=>[s[0],s[1],s[3]]);if(coilOk())E.push(['3','4',14]);R=reff(['X1','1','2','3','4','X2','G'],E,a,b)}
+  else{const E=kd.sw().filter(s=>s[2]).map(s=>[s[0],s[1],s[3]]);kd.coils().forEach(c=>{if(c.ok)E.push([c.a,c.b,14])});R=reff(kd.nodes,E,a,b)}
   if(S.mode==='M')return{v:R===Infinity?'>2000 MΩ':(R/1e6).toFixed(2)+' MΩ',n:a+' to '+b+', 500 V test'};
   return{v:R===Infinity?'OL':(R<1?R.toFixed(2):R.toFixed(1))+' Ω',n:a+' to '+b};
 }
-function ctxt(){const c=[];if(!S.disc)c.push('DS off');if(S.start)c.push('START held');if(S.stop)c.push('STOP held');if(S.hand)c.push('pushed in');if(S.M)c.push('pulled in');return c.join(', ')}
+function ctxt(){const kd=K(),c=[];if(!S.disc)c.push('DS off');kd.pbs.forEach(([k,t])=>{if(S.pb[k])c.push(t+' held')});if(S.hand)c.push((S.kind==='atl'?'':S.hand+' ')+'pushed in');kd.ks.forEach(k=>{if(S.K[k])c.push(S.kind==='atl'?'pulled in':k+' in')});return c.join(', ')}
 function logReading(){const m=measure();if(!S.red||!S.blk||m.v==='- - -'||m.warn)return;const t=`${{V:'V',R:'Ω',M:'MΩ'}[S.mode]} ${S.red}→${S.blk}${ctxt()?' ('+ctxt()+')':''}`;const last=S.log[0];if(last&&last[0]===t&&last[1]===m.v)return;S.log.unshift([t,m.v]);S.log=S.log.slice(0,60)}
 
 function render(){
-  const c=ctrl(),{P,bf,state}=power(),m=measure();
+  const kd=K(),c=ctrl(),{P,bf,state,dir}=power(),m=measure();
   if(m.num>S.max)S.max=m.num;$('#rd').textContent=m.v;$('#rd').style.color=m.warn?'#b3140b':'';$('#rdn').textContent=m.n+(m.num!==undefined?' · MAX '+S.max.toFixed(1)+' V':'');
   $('#mrd').textContent=m.v;$('#mlead').textContent=(S.red||'–')+' → '+(S.blk||'–');
   $('#lr').textContent=S.red||'none';$('#lb').textContent=S.blk||'none';$('#nx').textContent='Next click: '+(S.next==='red'?'red':'black');
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
   document.querySelectorAll('.tp').forEach(g=>{g.classList.toggle('r',g.dataset.t===S.red);g.classList.toggle('k',g.dataset.t===S.blk)});
-  document.querySelectorAll('#cw .w').forEach(p=>{const l=S.xray?c.lab(p.dataset.n):null;p.setAttribute('class','w'+(l?' '+l:''))});
-  document.querySelectorAll('#pw .w').forEach(p=>{const n=p.dataset.n,l=S.xray&&P[n]?(bf[n]?' B':' H'):'';p.setAttribute('class','w'+l)});
-  $('#coil').classList.toggle('on',S.M||S.hand);
-  $('#bstart').setAttribute('aria-pressed',S.start);$('#bstop').setAttribute('aria-pressed',S.stop);
+  document.querySelectorAll(`#cw-${S.kind} .w`).forEach(p=>{const l=S.xray?c.lab(p.dataset.n):null;p.setAttribute('class','w'+(l?' '+l:''))});
+  document.querySelectorAll(`#pw-${S.kind} .w`).forEach(p=>{const n=p.dataset.n,l=S.xray&&P[n]?(bf[n]?' B':' H'):'';p.setAttribute('class','w'+l)});
+  document.querySelectorAll(`#g-${S.kind} [data-coil]`).forEach(e=>e.classList.toggle('on',cl(e.dataset.coil)));
+  document.querySelectorAll('#pbs .pb').forEach(b=>b.setAttribute('aria-pressed',!!S.pb[b.dataset.pb]));
   $('#disc').setAttribute('aria-pressed',S.disc);$('#disc').textContent='Disconnect: '+(S.disc?'ON':'OFF, locked');
-  $('#hand').disabled=S.disc;$('#hand').setAttribute('aria-pressed',S.hand);$('#hand').textContent=S.hand?'Release contactor':'Push contactor in by hand';
-  $('#sM').textContent=S.hand?'Held in by hand':S.M?'Pulled in':'Open';
-  const mt={run:['Running','good'],hum:['Humming, not turning','hot'],stopped:['Stopped','']}[state];
+  document.querySelectorAll('#hands button').forEach(b=>{const k=b.dataset.hand,nm=kd.hands.find(h=>h[0]===k)[1];b.disabled=S.disc;b.setAttribute('aria-pressed',S.hand===k);b.textContent=S.hand===k?'Release '+nm:'Push '+nm+' in by hand'});
+  $('#sMl').textContent=S.kind==='atl'?'Contactor':'Contactors';
+  $('#sM').textContent=kd.ks.map(k=>(S.kind==='atl'?'':k+' ')+(S.hand===k?'held in by hand':S.K[k]?'pulled in':'open')).join(', ').replace(/^./,x=>x.toUpperCase());
+  const mt={run:[S.kind==='fr'?'Running '+dir:'Running','good'],hum:['Humming, not turning','hot'],stopped:['Stopped','']}[state];
   $('#sMot').textContent=mt[0];$('#sMot').className=mt[1];
   $('#sOL').textContent=S.ol?'Tripped (flag showing)':'Normal';$('#sOL').className=S.ol?'hot':'';
   $('#sFU').textContent=S.fuOk?'Good':S.blew?'Blown, just now':'Blown';$('#sFU').className=S.fuOk?'':'hot';
@@ -406,15 +480,25 @@ function render(){
 }
 function update(log){settle();if(log)logReading();render()}
 
-function load(i){
-  Object.assign(S,{fi:i,disc:true,start:false,stop:false,M:false,hand:false,ol:!!FAULTS[i].ol,fuOk:FAULTS[i].fu!==0,blew:0,pfb:(FAULTS[i].pf||[0,0,0]).slice(),pblew:0,lw:Object.keys(LOOSE)[Math.floor(Math.random()*5)],lc:true,lcT:0,max:0,heat:0,red:null,blk:null,next:'red',log:[],wrong:[],hints:0,xray:false,usedX:false,done:false});
-  $('#xray').checked=false;$('#fb').className='fb';$('#fb').textContent='';
-  $('#wonum').textContent='Work order '+(i+1);$('#sym').textContent=FAULTS[i].sym;$('#pick').value=i;update();
+function setKind(k){
+  if(S.kind===k)return;S.kind=k;const kd=KD[k],sv=$('#sch');
+  sv.setAttribute('viewBox',kd.view);sv.style.minWidth=kd.minw+'px';
+  $('#g-atl').style.display=k==='atl'?'':'none';$('#g-fr').style.display=k==='fr'?'':'none';
+  $('#tps').innerHTML=kd.tp.map(t=>`<g class="tp" data-t="${t.id}" tabindex="0" role="button" aria-label="Test point ${t.id}"><circle cx="${t.x}" cy="${t.y}" r="16" fill="transparent"/><circle class="ring" cx="${t.x}" cy="${t.y}" r="10"/><circle class="dot" cx="${t.x}" cy="${t.y}" r="5.5"/><text class="lab" x="${t.x+t.lx}" y="${t.y+t.ly}" text-anchor="${t.a}">${t.id}</text></g>`).join('');
+  $('#pbs').innerHTML=kd.pbs.map(([id,t,c])=>`<button class="pb ${c}" data-pb="${id}" aria-pressed="false">${t}</button>`).join('');
+  $('#hands').innerHTML=kd.hands.map(([id])=>`<button class="plain" data-hand="${id}" aria-pressed="false" disabled></button>`).join('');
+  $('#ptitle').textContent=kd.name;
+  $('#answers').innerHTML=[['c','Control circuit'],['p','Power circuit and motor']].map(([g,t])=>`<div class="grp">${t}</div><div class="grid2">${ANS[k].filter(a=>a[2]===g).map(a=>`<button class="ans" data-a="${a[0]}">${a[1]}</button>`).join('')}</div>`).join('');
 }
-$('#pick').innerHTML=FAULTS.map((f,i)=>`<option value="${i}">Fault ${i+1}</option>`).join('')+'<option value="r">Random unsolved</option>';
+function load(i){
+  const f=FAULTS[i];setKind(f.k||'atl');
+  Object.assign(S,{fi:i,disc:true,pb:{},K:{},hand:'',ol:!!f.ol,fuOk:f.fu!==0,blew:0,pfb:(f.pf||[0,0,0]).slice(),pblew:0,lw:Object.keys(LOOSE)[Math.floor(Math.random()*5)],lc:true,lcT:0,max:0,heat:0,red:null,blk:null,next:'red',log:[],wrong:[],hints:0,xray:false,usedX:false,done:false});
+  $('#xray').checked=false;$('#fb').className='fb';$('#fb').textContent='';
+  $('#wonum').textContent='Work order '+(i+1);$('#sym').textContent=f.sym;$('#pick').value=i;update();
+}
+$('#pick').innerHTML=[['atl','Across-the-line starter'],['fr','Forward/reverse starter']].map(([k,t])=>`<optgroup label="${t}">${FAULTS.map((f,i)=>(f.k||'atl')===k?`<option value="${i}">Fault ${i+1}</option>`:'').join('')}</optgroup>`).join('')+'<option value="r">Random unsolved</option>';
 $('#pick').addEventListener('change',e=>{const v=e.target.value;if(v==='r'){const u=FAULTS.map((f,i)=>i).filter(i=>!solved.includes(FAULTS[i].id)&&i!==S.fi);load(u.length?u[Math.floor(Math.random()*u.length)]:Math.floor(Math.random()*FAULTS.length))}else load(+v)});
 
-$('#answers').innerHTML=[['c','Control circuit'],['p','Power circuit and motor']].map(([g,t])=>`<div class="grp">${t}</div><div class="grid2">${ANS.filter(a=>a[2]===g).map(a=>`<button class="ans" data-a="${a[0]}">${a[1]}</button>`).join('')}</div>`).join('');
 $('#answers').addEventListener('click',e=>{const b=e.target.closest('.ans');if(!b||S.done)return;const a=b.dataset.a,fb=$('#fb');
   if(a===F()){S.done=true;if(!solved.includes(a)){solved.push(a);store.set('mct-solved',solved)}
     const nxt=FAULTS.findIndex(f=>!solved.includes(f.id));
@@ -429,22 +513,22 @@ $('#tps').addEventListener('click',e=>{const g=e.target.closest('.tp');if(!g)ret
 $('#tps').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('.tp')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 $('#clr').addEventListener('click',()=>{S.red=S.blk=null;S.max=0;S.next='red';render()});
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.m;S.max=0;update(true)}));
-$('#bstart').addEventListener('click',()=>{S.start=!S.start;update(true)});
-$('#bstop').addEventListener('click',()=>{S.stop=!S.stop;update(true)});
-$('#disc').addEventListener('click',()=>{S.disc=!S.disc;if(S.disc)S.hand=false;else{S.lc=true;S.lcT=0}update(true)});
+$('#pbs').addEventListener('click',e=>{const b=e.target.closest('[data-pb]');if(!b)return;S.pb[b.dataset.pb]=!S.pb[b.dataset.pb];update(true)});
+$('#hands').addEventListener('click',e=>{const b=e.target.closest('[data-hand]');if(!b||S.disc)return;const k=b.dataset.hand;S.hand=S.hand===k?'':k;update(true)});
+$('#disc').addEventListener('click',()=>{S.disc=!S.disc;if(S.disc)S.hand='';else{S.lc=true;S.lcT=0}update(true)});
 $('#rpf').addEventListener('click',()=>{if(S.disc)return;S.pfb=[0,0,0];S.pblew=0;S.log.unshift(['Replaced power fuses','New']);update()});
 $('#rfu').addEventListener('click',()=>{if(S.disc)return;S.fuOk=true;S.blew=0;S.log.unshift(['Replaced FU','New']);update()});
 $('#tug').addEventListener('click',()=>{if(S.disc||!S.red)return;const bad=F()==='loose'&&S.red===S.lw;S.log.unshift(['Tug test wire '+S.red+(bad?' (pulls out of '+LOOSE[S.lw].at+')':''),bad?'LOOSE':'Tight']);render()});
 $('#reset').addEventListener('click',()=>{S.ol=false;S.heat=0;update(true)});
-$('#hand').addEventListener('click',()=>{if(!S.disc)S.hand=!S.hand;update(true)});
 $('#hint').addEventListener('click',()=>{S.hints=Math.min(S.hints+1,FAULTS[S.fi].hints.length);render()});
 $('#xray').addEventListener('change',e=>{S.xray=e.target.checked;if(S.xray)S.usedX=true;render()});
 
-const tick=setInterval(()=>{if(F()==='loose'&&S.disc){if(!S.lc){if(--S.lcT<=0){S.lc=true;update(true)}}else if((S.M||S.start)&&Math.random()<.09){S.lc=false;S.lcT=2+Math.floor(Math.random()*4);update(true)}}const{state}=power();if(state==='hum'){S.heat+=.25;if(S.heat>=12){S.ol=true;S.heat=0;update(true);return}render()}else if(S.heat){S.heat=Math.max(0,S.heat-.5);render()}},250);
+const tick=setInterval(()=>{if(F()==='loose'&&S.disc){if(!S.lc){if(--S.lcT<=0){S.lc=true;update(true)}}else if((cl('M')||S.pb.start)&&Math.random()<.09){S.lc=false;S.lcT=2+Math.floor(Math.random()*4);update(true)}}const{state}=power();if(state==='hum'){S.heat+=.25;if(S.heat>=12){S.ol=true;S.heat=0;update(true);return}render()}else if(S.heat){S.heat=Math.max(0,S.heat-.5);render()}},250);
 
 const start=d=>{load(Number.isInteger(d?.fi)?d.fi:Math.max(0,FAULTS.findIndex(f=>!solved.includes(f.id))))};
 window.claude?.hot?.snapshot?.(()=>({fi:S.fi}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
 }
 </script>
 </body>

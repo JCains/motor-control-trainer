@@ -13,17 +13,18 @@
   <img src="docs/screenshots/guide.jpg" width="200" alt="Guide to what each meter reading means" />
 </p>
 
-An interactive troubleshooting trainer for new electricians. It simulates a 480 V across-the-line motor starter with a 120 V control circuit and hides one fault per work order. Trainees run the starter, take readings with a virtual meter, and prove what's broken before they name the part.
+An interactive troubleshooting trainer for new electricians. It simulates 480 V motor starters (across-the-line and forward/reverse) with a 120 V control circuit and hides one fault per work order. Trainees run the starter, take readings with a virtual meter, and prove what's broken before they name the part.
 
 It's a single HTML file with no build step and no server. It's served with GitHub Pages from the `main` branch, or you can open `index.html` directly in a browser.
 
 ## What's in it
 
-- **Live schematic:** power circuit (disconnect, fuses F1–F3, contactor, overload, motor) and control ladder (CPT, FU, STOP, START, M coil, M aux seal-in, OL contact), with clickable test points.
+- **Two starters:** an across-the-line starter, and a forward/reverse starter with F and R contactors, electrical interlocks (each contactor's NC aux in the other's rung) and a mechanical interlock. Each work order picks its starter.
+- **Live schematic:** power circuit (disconnect, fuses F1–F3, contactors, overload, motor) and control ladder, with clickable test points.
 - **Virtual meter:** AC volts, ohms and a 500 V megger, with a MAX reading for catching intermittent faults. Readings come from a circuit model, including voltage backfed through the motor windings when a phase is lost.
-- **Starter panel:** START/STOP (latching, so you can hold one and probe), disconnect, overload reset, push the contactor in by hand, replace the control fuse or power fuses, and tug-test a wire.
+- **Starter panel:** START/STOP or FWD/REV/STOP (latching, so you can hold one and probe), disconnect, overload reset, push the contactor in by hand, replace the control fuse or power fuses, and tug-test a wire.
 - **Safety built in:** ohms and megger refuse to read while the disconnect is on, and the line side of the disconnect stays live.
-- **13 faults:**
+- **18 faults.** Across-the-line:
   1. Control fuse FU blown
   2. STOP contact stuck open
   3. START contact won't close
@@ -37,7 +38,15 @@ It's a single HTML file with no build step and no server. It's served with GitHu
   11. Control wire 2 grounded (blows FU at power-on)
   12. Loose wire (intermittent dropouts; location changes every attempt)
   13. Motor winding grounded to frame (blows F1 when the contactor closes)
-- **Lessons:** how the starter works, a six-step troubleshooting method, what each meter reading means, and safety (NFPA 70E, LOTO, live-dead-live).
+
+  Forward/reverse:
+
+  14. R interlock stuck open in the forward rung (reverse works, forward dead)
+  15. F seal-in bad (forward runs only while FWD is held)
+  16. R coil open (forward works, reverse dead)
+  17. R pole on L3 burned open (forward runs, reverse hums)
+  18. F interlock jumpered out (straight from forward to reverse shorts L1 to L3 and blows F1 and F3)
+- **Lessons:** how the starter works, how forward/reverse and its interlocks work, a six-step troubleshooting method, what each meter reading means, and safety (NFPA 70E, LOTO, live-dead-live).
 
 Progress is saved in the browser's local storage.
 
