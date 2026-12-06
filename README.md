@@ -2,6 +2,17 @@
 
 **[Open the trainer →](https://jcains.github.io/motor-control-trainer/)** (works on phones, tablets and computers; nothing to install)
 
+<p align="center">
+  <img src="docs/screenshots/workorder.jpg" width="200" alt="Work order describing the symptom above the starter schematic" />
+  <img src="docs/screenshots/meter.jpg" width="200" alt="Meter reading 120 V across the STOP button while START is held" />
+  <img src="docs/screenshots/panel.jpg" width="200" alt="Starter panel with the motor humming, F2 blown and the overload heating" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/backfeed.jpg" width="200" alt="Live wires shown, with the dead phase backfed through the motor and 415 V across the blown fuse" />
+  <img src="docs/screenshots/solved.jpg" width="200" alt="Fault found: the megger reads 0.00 MΩ from T1 to the motor frame, with the explanation" />
+  <img src="docs/screenshots/guide.jpg" width="200" alt="Guide to what each meter reading means" />
+</p>
+
 An interactive troubleshooting trainer for new electricians. It simulates a 480 V across-the-line motor starter with a 120 V control circuit and hides one fault per work order. Trainees run the starter, take readings with a virtual meter, and prove what's broken before they name the part.
 
 It's a single HTML file with no build step and no server. It's served with GitHub Pages from the `main` branch, or you can open `index.html` directly in a browser.
