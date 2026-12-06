@@ -33,3 +33,7 @@ Progress is saved in the browser's local storage.
 Voltages are ideal (no meter noise), the coil reads about 14 Ω, a motor ground fault only blows F1, and the trainer can't tell a grounded motor from a grounded feeder cable.
 
 This trainer is practice for reasoning. It doesn't replace supervised time in a real panel.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
