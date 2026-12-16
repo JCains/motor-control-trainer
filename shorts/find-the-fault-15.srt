@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:03,400
+Forward runs only while you hold the button. Reverse is fine.
+
+2
+00:00:03,400 --> 00:00:11,200
+Hoist runs forward only while the operator holds FWD. Reverse starts and keeps running on its own.
+
+3
+00:00:11,200 --> 00:00:14,400
+Hold FWD: it runs forward.
+
+4
+00:00:14,400 --> 00:00:17,200
+Let go: it stops.
+
+5
+00:00:17,200 --> 00:00:22,000
+REV starts and keeps running. Reverse seals in fine.
+
+6
+00:00:22,000 --> 00:00:27,500
+Lock out. Push F in by hand. Ohms, 2 to 3.
+
+7
+00:00:27,500 --> 00:00:32,500
+Where's the fault? A, FWD button. B, F seal-in. C, R interlock (FWD rung). D, F coil.
+
+8
+00:00:32,500 --> 00:00:44,200
+It's B: F seal-in. Pushed in by hand, the F seal-in should read about 0 Ω. It reads OL, so nothing holds F in once FWD is released.
+
+9
+00:00:44,200 --> 00:00:47,600
+Practice all 19 faults free. Link in bio.
+

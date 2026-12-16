@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:03,400
+Hums, then trips the overload. The fuses are brand new.
+
+2
+00:00:03,400 --> 00:00:11,200
+Exhaust fan hums for a few seconds, then the overload trips. The fuses were replaced last week.
+
+3
+00:00:11,200 --> 00:00:18,300
+Motor off. B1 to B3: 480 V. All three pairs below the fuses check good.
+
+4
+00:00:18,300 --> 00:00:23,800
+Reset and start it. Across contactor pole 1: B1 to T1.
+
+5
+00:00:23,800 --> 00:00:28,900
+About 0 V, closed. Now pole 3: B3 to T3.
+
+6
+00:00:28,900 --> 00:00:33,900
+Where's the fault? A, M pole L3. B, Fuse F3. C, Motor winding open. D, Overload contact.
+
+7
+00:00:33,900 --> 00:00:46,400
+It's A: M pole L3. A closed pole drops about 0 V. 416 V across pole 3 means it isn't making. The motor backfeeds T3, so it isn't dead, just wrong.
+
+8
+00:00:46,400 --> 00:00:49,800
+Practice all 19 faults free. Link in bio.
+

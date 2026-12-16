@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:03,400
+Drops out in forward only. Reverse runs all shift.
+
+2
+00:00:03,400 --> 00:00:10,900
+Conveyor drops out at random, but only in forward. Reverse runs all shift without a hiccup.
+
+3
+00:00:10,900 --> 00:00:18,700
+Forward only, so watch what only forward uses. Hold FWD. Across the R interlock: 3 to 4.
+
+4
+00:00:18,700 --> 00:00:21,500
+There. It dropped out.
+
+5
+00:00:21,500 --> 00:00:27,400
+Back to 0 V, but MAX caught 120. It's opening right there.
+
+6
+00:00:27,400 --> 00:00:33,700
+Lock out. Tug-test wire 3. It pulls out of the R interlock terminal.
+
+7
+00:00:33,700 --> 00:00:38,700
+Where's the fault? A, R interlock (FWD rung). B, Loose wire. C, FWD button. D, F coil.
+
+8
+00:00:38,700 --> 00:00:50,000
+It's B: Loose wire. Only forward dropped out, so the open had to be in a part only the forward rung uses. Re-terminate and tug-test the neighbours.
+
+9
+00:00:50,000 --> 00:00:53,400
+Practice all 19 faults free. Link in bio.
+

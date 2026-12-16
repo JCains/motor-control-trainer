@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:03,400
+480 V on every motor lead. It still just hums.
+
+2
+00:00:03,400 --> 00:00:13,500
+Agitator motor hums and trips the overload. An apprentice already checked T1, T2 and T3 while it ran: 480 V on every pair.
+
+3
+00:00:13,500 --> 00:00:17,500
+Reset and start it. T1 to T2.
+
+4
+00:00:17,500 --> 00:00:24,600
+Good voltage at the leads points at the motor. Lock out. Ohms, T1 to T3.
+
+5
+00:00:24,600 --> 00:00:28,600
+Now T1 to T2. They should match.
+
+6
+00:00:28,600 --> 00:00:33,600
+Where's the fault? A, M pole L2. B, Fuse F2. C, Overload contact. D, Motor winding open.
+
+7
+00:00:33,600 --> 00:00:45,700
+It's D: Motor winding open. T1 to T3 reads 2.4 Ω but T1 to T2 reads OL: an open winding. The starter is fine. The motor goes to the shop.
+
+8
+00:00:45,700 --> 00:00:49,100
+Practice all 19 faults free. Link in bio.
+

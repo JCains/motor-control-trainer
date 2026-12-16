@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:03,400
+OL reset does nothing. The trip flag says normal.
+
+2
+00:00:03,400 --> 00:00:10,900
+Press won't start. The operator already pushed OL reset, and the overload's trip flag shows normal.
+
+3
+00:00:10,900 --> 00:00:15,300
+Hold START. Red on 3, black on X2.
+
+4
+00:00:15,300 --> 00:00:18,900
+Across the coil: 3 to 4.
+
+5
+00:00:18,900 --> 00:00:24,400
+Zero across the coil. Now across the overload: 4 to X2.
+
+6
+00:00:24,400 --> 00:00:29,400
+Where's the fault? A, M coil open. B, START button. C, Overload contact. D, STOP button.
+
+7
+00:00:29,400 --> 00:00:41,900
+It's C: Overload contact. Full control voltage across a contact that should be closed. The overload contact has failed open. Replace the relay and set it to the motor FLA.
+
+8
+00:00:41,900 --> 00:00:45,300
+Practice all 19 faults free. Link in bio.
+

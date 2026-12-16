@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:03,400
+F1 blew. They replaced it. It blew again on start.
+
+2
+00:00:03,400 --> 00:00:13,200
+Well pump hums and trips the overload. Maintenance found F1 blown, replaced it, and it blew again the moment the pump started.
+
+3
+00:00:13,200 --> 00:00:19,900
+A fuse that blows when the contactor closes points past the contactor. Lock out.
+
+4
+00:00:19,900 --> 00:00:23,500
+Ohms, T1 to the motor frame.
+
+5
+00:00:23,500 --> 00:00:27,900
+Megger it. Good insulation reads over 2000 MΩ.
+
+6
+00:00:27,900 --> 00:00:32,900
+Where's the fault? A, Fuse F1. B, M pole L1. C, Motor winding open. D, Motor grounded.
+
+7
+00:00:32,900 --> 00:00:45,000
+It's D: Motor grounded. The insulation has broken down to the frame. Lift the leads at the motor to tell motor from cable, and fix it before new fuses.
+
+8
+00:00:45,000 --> 00:00:48,400
+Practice all 19 faults free. Link in bio.
+

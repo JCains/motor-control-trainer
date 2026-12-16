@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:03,400
+Dead starter. No click, no hum. Find it in three readings.
+
+2
+00:00:03,400 --> 00:00:12,000
+Conveyor 3 is dead. The operator pressed START: no click from the starter, nothing moves. The disconnect is on.
+
+3
+00:00:12,000 --> 00:00:16,000
+Prove control power first: X1 to X2.
+
+4
+00:00:16,000 --> 00:00:20,400
+Hold START. Red on 1, black on X2.
+
+5
+00:00:20,400 --> 00:00:25,900
+Nothing at 1. Now read across the fuse: X1 to 1.
+
+6
+00:00:25,900 --> 00:00:30,900
+Where's the fault? A, STOP button. B, START button. C, M coil open. D, Control fuse FU.
+
+7
+00:00:30,900 --> 00:00:42,200
+It's D: Control fuse FU. Full voltage across a fuse means it's open. A good fuse drops almost nothing. Before you replace it, find out why it blew.
+
+8
+00:00:42,200 --> 00:00:45,600
+Practice all 19 faults free. Link in bio.
+

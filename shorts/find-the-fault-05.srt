@@ -1,0 +1,28 @@
+1
+00:00:00,000 --> 00:00:03,400
+The controls have power. The contactor won't pull in.
+
+2
+00:00:03,400 --> 00:00:11,600
+Conveyor won't start. You hold START and hear nothing from the starter, but the controls clearly have power.
+
+3
+00:00:11,600 --> 00:00:16,400
+Hold START. Read across the coil: 3 to 4.
+
+4
+00:00:16,400 --> 00:00:23,500
+Full voltage at the coil and still no pull-in. Lock out. Ohms, 3 to 4.
+
+5
+00:00:23,500 --> 00:00:28,500
+Where's the fault? A, START button. B, Overload contact. C, Control fuse FU. D, M coil open.
+
+6
+00:00:28,500 --> 00:00:41,400
+It's D: M coil open. The voltage was at the coil, so the coil itself is open. A good one reads about 14 Ω. Replace it with one of the same voltage.
+
+7
+00:00:41,400 --> 00:00:44,800
+Practice all 19 faults free. Link in bio.
+

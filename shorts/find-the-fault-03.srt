@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:03,400
+Press START all day long. Not a sound from the starter.
+
+2
+00:00:03,400 --> 00:00:10,900
+Pump won't start. The operator pressed START over and over. Not a sound from the starter.
+
+3
+00:00:10,900 --> 00:00:15,300
+Hold START. Red on 2, black on X2.
+
+4
+00:00:15,300 --> 00:00:18,100
+Move red to 3.
+
+5
+00:00:18,100 --> 00:00:24,400
+120 V at 2, nothing at 3. Read across START: 2 to 3.
+
+6
+00:00:24,400 --> 00:00:29,400
+Where's the fault? A, STOP button. B, START button. C, M coil open. D, M aux (seal-in).
+
+7
+00:00:29,400 --> 00:00:40,000
+It's B: START button. A closed contact drops about 0 V. With START held there's still 120 V across it, so the contact isn't making.
+
+8
+00:00:40,000 --> 00:00:43,400
+Practice all 19 faults free. Link in bio.
+

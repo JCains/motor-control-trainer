@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:03,400
+Drops out at random, twice a minute. Nothing trips.
+
+2
+00:00:03,400 --> 00:00:13,500
+Conveyor drops out at random, sometimes twice a minute, then starts fine again. It's worse when the press next to it is running.
+
+3
+00:00:13,500 --> 00:00:19,800
+Hold START: it runs. Leads across the fuse, X1 to 1. Watch MAX.
+
+4
+00:00:19,800 --> 00:00:23,800
+Nothing. Move across STOP: 1 to 2.
+
+5
+00:00:23,800 --> 00:00:26,600
+There. It dropped out.
+
+6
+00:00:26,600 --> 00:00:33,300
+Back to 0 V, but MAX caught 120. It's opening between 1 and 2.
+
+7
+00:00:33,300 --> 00:00:39,600
+Lock out. Tug-test wire 2. It pulls right out of the STOP terminal.
+
+8
+00:00:39,600 --> 00:00:44,600
+Where's the fault? A, Loose wire. B, STOP button. C, Overload contact. D, Control fuse FU.
+
+9
+00:00:44,600 --> 00:00:55,600
+It's A: Loose wire. Every part reads fine at rest. MAX jumping across one section was the clue. Re-terminate, torque to spec, and tug-test the neighbours.
+
+10
+00:00:55,600 --> 00:00:59,000
+Practice all 19 faults free. Link in bio.
+

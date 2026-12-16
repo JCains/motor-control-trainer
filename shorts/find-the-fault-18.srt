@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:03,400
+Forward to reverse without STOP. Bang. Two fuses gone.
+
+2
+00:00:03,400 --> 00:00:15,100
+The operator went straight from forward to reverse without pressing STOP. There was a bang. Now F1 and F3 are blown and it won't run either way.
+
+3
+00:00:15,100 --> 00:00:22,600
+REV should do nothing while F is in: the F interlock holds R out. Lock out.
+
+4
+00:00:22,600 --> 00:00:29,300
+Ohms across the F interlock: 6 to 7. F is out, so it's closed.
+
+5
+00:00:29,300 --> 00:00:34,800
+Push F in by hand. It should open and read OL.
+
+6
+00:00:34,800 --> 00:00:39,800
+Where's the fault? A, R interlock (FWD rung). B, REV button. C, F interlock (REV rung). D, R seal-in.
+
+7
+00:00:39,800 --> 00:00:51,500
+It's C: F interlock (REV rung). It never opens: someone jumpered a bad contact. R pulled in with F still in and shorted L1 to L3. Never jumper an interlock.
+
+8
+00:00:51,500 --> 00:00:54,900
+Practice all 19 faults free. Link in bio.
+

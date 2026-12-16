@@ -1,0 +1,748 @@
+[
+ {
+  "n": 1,
+  "secs": 45.6,
+  "lines": [
+   {
+    "at": 0,
+    "say": "Dead starter. No click, no hum. Find it in three readings."
+   },
+   {
+    "at": 3.4,
+    "say": "Conveyor 3 is dead. The operator pressed START: no click from the starter, nothing moves. The disconnect is on."
+   },
+   {
+    "at": 12,
+    "say": "Prove control power first: X1 to X2."
+   },
+   {
+    "at": 16,
+    "say": "Hold START. Red on 1, black on X2."
+   },
+   {
+    "at": 20.4,
+    "say": "Nothing at 1. Now read across the fuse: X1 to 1."
+   },
+   {
+    "at": 25.9,
+    "say": "Where's the fault? A, STOP button. B, START button. C, M coil open. D, Control fuse FU."
+   },
+   {
+    "at": 30.9,
+    "say": "It's D: Control fuse FU. Full voltage across a fuse means it's open. A good fuse drops almost nothing. Before you replace it, find out why it blew."
+   },
+   {
+    "at": 42.199999999999996,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "secs": 43.3,
+  "lines": [
+   {
+    "at": 0,
+    "say": "It quit right after someone slammed the STOP button."
+   },
+   {
+    "at": 3.4,
+    "say": "Mixer won't start. It quit mid-shift right after someone hit the STOP button hard."
+   },
+   {
+    "at": 10.1,
+    "say": "Hold START. Red on 1, black on X2."
+   },
+   {
+    "at": 14.5,
+    "say": "Move red to 2."
+   },
+   {
+    "at": 17.3,
+    "say": "120 V at 1, nothing at 2. Read across STOP: 1 to 2."
+   },
+   {
+    "at": 23.6,
+    "say": "Where's the fault? A, START button. B, Control fuse FU. C, STOP button. D, Overload contact."
+   },
+   {
+    "at": 28.6,
+    "say": "It's C: STOP button. STOP is normally closed and should drop about 0 V. Full voltage across it means the contact is open. Replace the contact block."
+   },
+   {
+    "at": 39.9,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "secs": 43.4,
+  "lines": [
+   {
+    "at": 0,
+    "say": "Press START all day long. Not a sound from the starter."
+   },
+   {
+    "at": 3.4,
+    "say": "Pump won't start. The operator pressed START over and over. Not a sound from the starter."
+   },
+   {
+    "at": 10.9,
+    "say": "Hold START. Red on 2, black on X2."
+   },
+   {
+    "at": 15.3,
+    "say": "Move red to 3."
+   },
+   {
+    "at": 18.1,
+    "say": "120 V at 2, nothing at 3. Read across START: 2 to 3."
+   },
+   {
+    "at": 24.400000000000002,
+    "say": "Where's the fault? A, STOP button. B, START button. C, M coil open. D, M aux (seal-in)."
+   },
+   {
+    "at": 29.400000000000002,
+    "say": "It's B: START button. A closed contact drops about 0 V. With START held there's still 120 V across it, so the contact isn't making."
+   },
+   {
+    "at": 40,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "secs": 47.6,
+  "lines": [
+   {
+    "at": 0,
+    "say": "It runs only while you hold START. Let go and it dies."
+   },
+   {
+    "at": 3.4,
+    "say": "Exhaust fan runs only while the operator holds START. The moment they let go, it stops."
+   },
+   {
+    "at": 10.9,
+    "say": "Hold START: it runs."
+   },
+   {
+    "at": 13.7,
+    "say": "Let go: it stops. So START, the coil and the overload all work."
+   },
+   {
+    "at": 20,
+    "say": "Lock out. Push the contactor in by hand. Ohms across the seal-in: 2 to 3."
+   },
+   {
+    "at": 27.1,
+    "say": "Where's the fault? A, M aux (seal-in). B, START button. C, M coil open. D, Overload contact."
+   },
+   {
+    "at": 32.1,
+    "say": "It's A: M aux (seal-in). Pushed in by hand, the seal-in contact should read about 0 Ω. It reads OL, so nothing holds the coil in once START is released."
+   },
+   {
+    "at": 44.2,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "secs": 44.8,
+  "lines": [
+   {
+    "at": 0,
+    "say": "The controls have power. The contactor won't pull in."
+   },
+   {
+    "at": 3.4,
+    "say": "Conveyor won't start. You hold START and hear nothing from the starter, but the controls clearly have power."
+   },
+   {
+    "at": 11.6,
+    "say": "Hold START. Read across the coil: 3 to 4."
+   },
+   {
+    "at": 16.4,
+    "say": "Full voltage at the coil and still no pull-in. Lock out. Ohms, 3 to 4."
+   },
+   {
+    "at": 23.5,
+    "say": "Where's the fault? A, START button. B, Overload contact. C, Control fuse FU. D, M coil open."
+   },
+   {
+    "at": 28.5,
+    "say": "It's D: M coil open. The voltage was at the coil, so the coil itself is open. A good one reads about 14 Ω. Replace it with one of the same voltage."
+   },
+   {
+    "at": 41.4,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "secs": 45.3,
+  "lines": [
+   {
+    "at": 0,
+    "say": "OL reset does nothing. The trip flag says normal."
+   },
+   {
+    "at": 3.4,
+    "say": "Press won't start. The operator already pushed OL reset, and the overload's trip flag shows normal."
+   },
+   {
+    "at": 10.9,
+    "say": "Hold START. Red on 3, black on X2."
+   },
+   {
+    "at": 15.3,
+    "say": "Across the coil: 3 to 4."
+   },
+   {
+    "at": 18.900000000000002,
+    "say": "Zero across the coil. Now across the overload: 4 to X2."
+   },
+   {
+    "at": 24.400000000000002,
+    "say": "Where's the fault? A, M coil open. B, START button. C, Overload contact. D, STOP button."
+   },
+   {
+    "at": 29.400000000000002,
+    "say": "It's C: Overload contact. Full control voltage across a contact that should be closed. The overload contact has failed open. Replace the relay and set it to the motor FLA."
+   },
+   {
+    "at": 41.900000000000006,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "secs": 48.4,
+  "lines": [
+   {
+    "at": 0,
+    "say": "Motor hums and won't turn. The overload tripped twice today."
+   },
+   {
+    "at": 3.4,
+    "say": "Compressor motor hums and won't turn. The overload has tripped twice today."
+   },
+   {
+    "at": 9.3,
+    "say": "Motor off. Check below the fuses: B1 to B3."
+   },
+   {
+    "at": 14.100000000000001,
+    "say": "B1 to B2."
+   },
+   {
+    "at": 16.900000000000002,
+    "say": "B2 to B3."
+   },
+   {
+    "at": 19.700000000000003,
+    "say": "Reset and start it. B1 to B2 now reads 240: the motor is backfeeding the dead leg. Don't be fooled."
+   },
+   {
+    "at": 28.700000000000003,
+    "say": "Where's the fault? A, Fuse F1. B, Fuse F2. C, M pole L2. D, Motor winding open."
+   },
+   {
+    "at": 33.7,
+    "say": "It's B: Fuse F2. Nothing below F2 with the motor off. The overload did its job: the motor was single-phasing. Megger the motor, then replace the fuse."
+   },
+   {
+    "at": 45,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "secs": 49.8,
+  "lines": [
+   {
+    "at": 0,
+    "say": "Hums, then trips the overload. The fuses are brand new."
+   },
+   {
+    "at": 3.4,
+    "say": "Exhaust fan hums for a few seconds, then the overload trips. The fuses were replaced last week."
+   },
+   {
+    "at": 11.2,
+    "say": "Motor off. B1 to B3: 480 V. All three pairs below the fuses check good."
+   },
+   {
+    "at": 18.299999999999997,
+    "say": "Reset and start it. Across contactor pole 1: B1 to T1."
+   },
+   {
+    "at": 23.799999999999997,
+    "say": "About 0 V, closed. Now pole 3: B3 to T3."
+   },
+   {
+    "at": 28.9,
+    "say": "Where's the fault? A, M pole L3. B, Fuse F3. C, Motor winding open. D, Overload contact."
+   },
+   {
+    "at": 33.9,
+    "say": "It's A: M pole L3. A closed pole drops about 0 V. 416 V across pole 3 means it isn't making. The motor backfeeds T3, so it isn't dead, just wrong."
+   },
+   {
+    "at": 46.4,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "secs": 49.1,
+  "lines": [
+   {
+    "at": 0,
+    "say": "480 V on every motor lead. It still just hums."
+   },
+   {
+    "at": 3.4,
+    "say": "Agitator motor hums and trips the overload. An apprentice already checked T1, T2 and T3 while it ran: 480 V on every pair."
+   },
+   {
+    "at": 13.5,
+    "say": "Reset and start it. T1 to T2."
+   },
+   {
+    "at": 17.5,
+    "say": "Good voltage at the leads points at the motor. Lock out. Ohms, T1 to T3."
+   },
+   {
+    "at": 24.6,
+    "say": "Now T1 to T2. They should match."
+   },
+   {
+    "at": 28.6,
+    "say": "Where's the fault? A, M pole L2. B, Fuse F2. C, Overload contact. D, Motor winding open."
+   },
+   {
+    "at": 33.6,
+    "say": "It's D: Motor winding open. T1 to T3 reads 2.4 Ω but T1 to T2 reads OL: an open winding. The starter is fine. The motor goes to the shop."
+   },
+   {
+    "at": 45.7,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "secs": 44.3,
+  "lines": [
+   {
+    "at": 0,
+    "say": "New control fuse. Press START. Pop. Twice."
+   },
+   {
+    "at": 3.4,
+    "say": "Conveyor won't start. Night shift replaced the control fuse twice, and it blows the moment someone presses START."
+   },
+   {
+    "at": 11.6,
+    "say": "Don't feed it a third fuse. Lock out and switch to ohms."
+   },
+   {
+    "at": 17.5,
+    "say": "Across the coil: 3 to 4. A good coil reads about 14 Ω."
+   },
+   {
+    "at": 23.8,
+    "say": "Where's the fault? A, Wire grounded. B, START button. C, M coil shorted. D, Control fuse FU."
+   },
+   {
+    "at": 28.8,
+    "say": "It's C: M coil shorted. It blows only when START closes, so the short is in what START connects: the coil. 0.3 Ω is a dead short across 120 V."
+   },
+   {
+    "at": 40.9,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "secs": 47.7,
+  "lines": [
+   {
+    "at": 0,
+    "say": "New fuse, disconnect on: it blows instantly. Nobody touched START."
+   },
+   {
+    "at": 3.4,
+    "say": "Packaging line: put a new control fuse in, turn the disconnect on, and it blows instantly. Nobody touched START."
+   },
+   {
+    "at": 12,
+    "say": "Lock out. Ohms, wire 1 to ground."
+   },
+   {
+    "at": 16,
+    "say": "Wire 2 to ground."
+   },
+   {
+    "at": 18.8,
+    "say": "Hold STOP to split them. 1 to G."
+   },
+   {
+    "at": 23.200000000000003,
+    "say": "2 to G, STOP still held."
+   },
+   {
+    "at": 26.800000000000004,
+    "say": "Where's the fault? A, M coil shorted. B, Wire grounded. C, STOP button. D, Control fuse FU."
+   },
+   {
+    "at": 31.800000000000004,
+    "say": "It's B: Wire grounded. Wire 2 is touching ground. X2 is bonded to ground, so that's a dead short across the transformer. Look for nicked insulation at the door hinge."
+   },
+   {
+    "at": 44.300000000000004,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "secs": 59,
+  "lines": [
+   {
+    "at": 0,
+    "say": "Drops out at random, twice a minute. Nothing trips."
+   },
+   {
+    "at": 3.4,
+    "say": "Conveyor drops out at random, sometimes twice a minute, then starts fine again. It's worse when the press next to it is running."
+   },
+   {
+    "at": 13.5,
+    "say": "Hold START: it runs. Leads across the fuse, X1 to 1. Watch MAX."
+   },
+   {
+    "at": 19.8,
+    "say": "Nothing. Move across STOP: 1 to 2."
+   },
+   {
+    "at": 23.8,
+    "say": "There. It dropped out."
+   },
+   {
+    "at": 26.6,
+    "say": "Back to 0 V, but MAX caught 120. It's opening between 1 and 2."
+   },
+   {
+    "at": 33.300000000000004,
+    "say": "Lock out. Tug-test wire 2. It pulls right out of the STOP terminal."
+   },
+   {
+    "at": 39.6,
+    "say": "Where's the fault? A, Loose wire. B, STOP button. C, Overload contact. D, Control fuse FU."
+   },
+   {
+    "at": 44.6,
+    "say": "It's A: Loose wire. Every part reads fine at rest. MAX jumping across one section was the clue. Re-terminate, torque to spec, and tug-test the neighbours."
+   },
+   {
+    "at": 55.6,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "secs": 48.4,
+  "lines": [
+   {
+    "at": 0,
+    "say": "F1 blew. They replaced it. It blew again on start."
+   },
+   {
+    "at": 3.4,
+    "say": "Well pump hums and trips the overload. Maintenance found F1 blown, replaced it, and it blew again the moment the pump started."
+   },
+   {
+    "at": 13.200000000000001,
+    "say": "A fuse that blows when the contactor closes points past the contactor. Lock out."
+   },
+   {
+    "at": 19.900000000000002,
+    "say": "Ohms, T1 to the motor frame."
+   },
+   {
+    "at": 23.500000000000004,
+    "say": "Megger it. Good insulation reads over 2000 MΩ."
+   },
+   {
+    "at": 27.900000000000006,
+    "say": "Where's the fault? A, Fuse F1. B, M pole L1. C, Motor winding open. D, Motor grounded."
+   },
+   {
+    "at": 32.900000000000006,
+    "say": "It's D: Motor grounded. The insulation has broken down to the frame. Lift the leads at the motor to tell motor from cable, and fix it before new fuses."
+   },
+   {
+    "at": 45.00000000000001,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "secs": 47.2,
+  "lines": [
+   {
+    "at": 0,
+    "say": "Runs in reverse. Press FORWARD: nothing."
+   },
+   {
+    "at": 3.4,
+    "say": "Conveyor runs in reverse but not forward. Press FWD and nothing happens: no click."
+   },
+   {
+    "at": 10.1,
+    "say": "Reverse runs fine, so power, STOP and the overload are good."
+   },
+   {
+    "at": 15.6,
+    "say": "Stop it. Hold FWD. Red on 3, black on X2."
+   },
+   {
+    "at": 20.7,
+    "say": "Move red to 4."
+   },
+   {
+    "at": 23.5,
+    "say": "Across the R interlock: 3 to 4."
+   },
+   {
+    "at": 27.5,
+    "say": "Where's the fault? A, FWD button. B, F coil. C, R interlock (FWD rung). D, F seal-in."
+   },
+   {
+    "at": 32.5,
+    "say": "It's C: R interlock (FWD rung). The R interlock is normally closed and only opens when R pulls in. Full voltage across it with R out means it's open."
+   },
+   {
+    "at": 43.8,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "secs": 47.6,
+  "lines": [
+   {
+    "at": 0,
+    "say": "Forward runs only while you hold the button. Reverse is fine."
+   },
+   {
+    "at": 3.4,
+    "say": "Hoist runs forward only while the operator holds FWD. Reverse starts and keeps running on its own."
+   },
+   {
+    "at": 11.2,
+    "say": "Hold FWD: it runs forward."
+   },
+   {
+    "at": 14.399999999999999,
+    "say": "Let go: it stops."
+   },
+   {
+    "at": 17.2,
+    "say": "REV starts and keeps running. Reverse seals in fine."
+   },
+   {
+    "at": 22,
+    "say": "Lock out. Push F in by hand. Ohms, 2 to 3."
+   },
+   {
+    "at": 27.5,
+    "say": "Where's the fault? A, FWD button. B, F seal-in. C, R interlock (FWD rung). D, F coil."
+   },
+   {
+    "at": 32.5,
+    "say": "It's B: F seal-in. Pushed in by hand, the F seal-in should read about 0 Ω. It reads OL, so nothing holds F in once FWD is released."
+   },
+   {
+    "at": 44.2,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "secs": 43.4,
+  "lines": [
+   {
+    "at": 0,
+    "say": "Forward works. Press REVERSE: not even a click."
+   },
+   {
+    "at": 3.4,
+    "say": "Mixer runs forward fine. Press REV and nothing happens. No click from either contactor."
+   },
+   {
+    "at": 10.1,
+    "say": "Hold REV. Red on 6, black on X2."
+   },
+   {
+    "at": 14.5,
+    "say": "Across the R coil: 7 to 5."
+   },
+   {
+    "at": 18.5,
+    "say": "Full voltage at the coil, no pull-in. Lock out. Ohms, 7 to 5."
+   },
+   {
+    "at": 24.8,
+    "say": "Where's the fault? A, R coil. B, REV button. C, F interlock (REV rung). D, R seal-in."
+   },
+   {
+    "at": 29.8,
+    "say": "It's A: R coil. The voltage was at the coil, so the coil is open. A good one reads about 14 Ω. Replace it."
+   },
+   {
+    "at": 40,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "secs": 49.4,
+  "lines": [
+   {
+    "at": 0,
+    "say": "Forward runs. Reverse hums and trips the overload."
+   },
+   {
+    "at": 3.4,
+    "say": "Conveyor runs forward fine. In reverse the motor hums, then the overload trips."
+   },
+   {
+    "at": 9.7,
+    "say": "Reset the overload and run it forward. It runs."
+   },
+   {
+    "at": 14.5,
+    "say": "Stop. Now run it in reverse: it hums."
+   },
+   {
+    "at": 18.9,
+    "say": "R feeds B1 to T3. Across that pole."
+   },
+   {
+    "at": 23.299999999999997,
+    "say": "About 0 V. R also feeds B3 to T1."
+   },
+   {
+    "at": 28.099999999999998,
+    "say": "Where's the fault? A, F pole L3. B, Motor winding. C, Fuse F3. D, R pole L3."
+   },
+   {
+    "at": 33.099999999999994,
+    "say": "It's D: R pole L3. In reverse, R swaps L1 and L3. 416 V across the pole from B3 to T1 means it isn't closing. Forward already cleared the fuses and motor."
+   },
+   {
+    "at": 45.99999999999999,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "secs": 54.9,
+  "lines": [
+   {
+    "at": 0,
+    "say": "Forward to reverse without STOP. Bang. Two fuses gone."
+   },
+   {
+    "at": 3.4,
+    "say": "The operator went straight from forward to reverse without pressing STOP. There was a bang. Now F1 and F3 are blown and it won't run either way."
+   },
+   {
+    "at": 15.1,
+    "say": "REV should do nothing while F is in: the F interlock holds R out. Lock out."
+   },
+   {
+    "at": 22.6,
+    "say": "Ohms across the F interlock: 6 to 7. F is out, so it's closed."
+   },
+   {
+    "at": 29.3,
+    "say": "Push F in by hand. It should open and read OL."
+   },
+   {
+    "at": 34.8,
+    "say": "Where's the fault? A, R interlock (FWD rung). B, REV button. C, F interlock (REV rung). D, R seal-in."
+   },
+   {
+    "at": 39.8,
+    "say": "It's C: F interlock (REV rung). It never opens: someone jumpered a bad contact. R pulled in with F still in and shorted L1 to L3. Never jumper an interlock."
+   },
+   {
+    "at": 51.5,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ },
+ {
+  "n": 19,
+  "secs": 53.4,
+  "lines": [
+   {
+    "at": 0,
+    "say": "Drops out in forward only. Reverse runs all shift."
+   },
+   {
+    "at": 3.4,
+    "say": "Conveyor drops out at random, but only in forward. Reverse runs all shift without a hiccup."
+   },
+   {
+    "at": 10.9,
+    "say": "Forward only, so watch what only forward uses. Hold FWD. Across the R interlock: 3 to 4."
+   },
+   {
+    "at": 18.7,
+    "say": "There. It dropped out."
+   },
+   {
+    "at": 21.5,
+    "say": "Back to 0 V, but MAX caught 120. It's opening right there."
+   },
+   {
+    "at": 27.4,
+    "say": "Lock out. Tug-test wire 3. It pulls out of the R interlock terminal."
+   },
+   {
+    "at": 33.699999999999996,
+    "say": "Where's the fault? A, R interlock (FWD rung). B, Loose wire. C, FWD button. D, F coil."
+   },
+   {
+    "at": 38.699999999999996,
+    "say": "It's B: Loose wire. Only forward dropped out, so the open had to be in a part only the forward rung uses. Re-terminate and tug-test the neighbours."
+   },
+   {
+    "at": 49.99999999999999,
+    "say": "Practice all 19 faults free. Link in bio."
+   }
+  ]
+ }
+]

@@ -54,6 +54,12 @@ It's a single HTML file with no build step and no server. It's served with GitHu
 
 Progress is saved in the browser's local storage.
 
+## Find the Fault shorts
+
+Add `#video=N` to the address (for example `index.html#video=7`) and the trainer plays work order N as a vertical 1080×1920 short. It shows a hook, the work order and real meter readings from the simulation, then four choices with a countdown and the answer.
+
+The [shorts](shorts/) folder has all 19 rendered as MP4s with timed captions. [shorts/SCRIPTS.md](shorts/SCRIPTS.md) has the voiceover lines, titles and descriptions. `node tools/make-shorts.js` re-renders them; it needs Node, Playwright and ffmpeg.
+
 ## Simplifications
 
 Voltages are ideal (no meter noise), the coil reads about 14 Ω, a motor ground fault only blows F1, and the trainer can't tell a grounded motor from a grounded feeder cable.

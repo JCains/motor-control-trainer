@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:03,400
+Motor hums and won't turn. The overload tripped twice today.
+
+2
+00:00:03,400 --> 00:00:09,300
+Compressor motor hums and won't turn. The overload has tripped twice today.
+
+3
+00:00:09,300 --> 00:00:14,100
+Motor off. Check below the fuses: B1 to B3.
+
+4
+00:00:14,100 --> 00:00:16,900
+B1 to B2.
+
+5
+00:00:16,900 --> 00:00:19,700
+B2 to B3.
+
+6
+00:00:19,700 --> 00:00:28,700
+Reset and start it. B1 to B2 now reads 240: the motor is backfeeding the dead leg. Don't be fooled.
+
+7
+00:00:28,700 --> 00:00:33,700
+Where's the fault? A, Fuse F1. B, Fuse F2. C, M pole L2. D, Motor winding open.
+
+8
+00:00:33,700 --> 00:00:45,000
+It's B: Fuse F2. Nothing below F2 with the motor off. The overload did its job: the motor was single-phasing. Megger the motor, then replace the fuse.
+
+9
+00:00:45,000 --> 00:00:48,400
+Practice all 19 faults free. Link in bio.
+

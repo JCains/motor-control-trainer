@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:03,400
+New fuse, disconnect on: it blows instantly. Nobody touched START.
+
+2
+00:00:03,400 --> 00:00:12,000
+Packaging line: put a new control fuse in, turn the disconnect on, and it blows instantly. Nobody touched START.
+
+3
+00:00:12,000 --> 00:00:16,000
+Lock out. Ohms, wire 1 to ground.
+
+4
+00:00:16,000 --> 00:00:18,800
+Wire 2 to ground.
+
+5
+00:00:18,800 --> 00:00:23,200
+Hold STOP to split them. 1 to G.
+
+6
+00:00:23,200 --> 00:00:26,800
+2 to G, STOP still held.
+
+7
+00:00:26,800 --> 00:00:31,800
+Where's the fault? A, M coil shorted. B, Wire grounded. C, STOP button. D, Control fuse FU.
+
+8
+00:00:31,800 --> 00:00:44,300
+It's B: Wire grounded. Wire 2 is touching ground. X2 is bonded to ground, so that's a dead short across the transformer. Look for nicked insulation at the door hinge.
+
+9
+00:00:44,300 --> 00:00:47,700
+Practice all 19 faults free. Link in bio.
+

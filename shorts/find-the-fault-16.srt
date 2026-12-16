@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:03,400
+Forward works. Press REVERSE: not even a click.
+
+2
+00:00:03,400 --> 00:00:10,100
+Mixer runs forward fine. Press REV and nothing happens. No click from either contactor.
+
+3
+00:00:10,100 --> 00:00:14,500
+Hold REV. Red on 6, black on X2.
+
+4
+00:00:14,500 --> 00:00:18,500
+Across the R coil: 7 to 5.
+
+5
+00:00:18,500 --> 00:00:24,800
+Full voltage at the coil, no pull-in. Lock out. Ohms, 7 to 5.
+
+6
+00:00:24,800 --> 00:00:29,800
+Where's the fault? A, R coil. B, REV button. C, F interlock (REV rung). D, R seal-in.
+
+7
+00:00:29,800 --> 00:00:40,000
+It's A: R coil. The voltage was at the coil, so the coil is open. A good one reads about 14 Ω. Replace it.
+
+8
+00:00:40,000 --> 00:00:43,400
+Practice all 19 faults free. Link in bio.
+

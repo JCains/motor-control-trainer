@@ -1,0 +1,28 @@
+1
+00:00:00,000 --> 00:00:03,400
+New control fuse. Press START. Pop. Twice.
+
+2
+00:00:03,400 --> 00:00:11,600
+Conveyor won't start. Night shift replaced the control fuse twice, and it blows the moment someone presses START.
+
+3
+00:00:11,600 --> 00:00:17,500
+Don't feed it a third fuse. Lock out and switch to ohms.
+
+4
+00:00:17,500 --> 00:00:23,800
+Across the coil: 3 to 4. A good coil reads about 14 Ω.
+
+5
+00:00:23,800 --> 00:00:28,800
+Where's the fault? A, Wire grounded. B, START button. C, M coil shorted. D, Control fuse FU.
+
+6
+00:00:28,800 --> 00:00:40,900
+It's C: M coil shorted. It blows only when START closes, so the short is in what START connects: the coil. 0.3 Ω is a dead short across 120 V.
+
+7
+00:00:40,900 --> 00:00:44,300
+Practice all 19 faults free. Link in bio.
+

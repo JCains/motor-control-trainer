@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:03,400
+It quit right after someone slammed the STOP button.
+
+2
+00:00:03,400 --> 00:00:10,100
+Mixer won't start. It quit mid-shift right after someone hit the STOP button hard.
+
+3
+00:00:10,100 --> 00:00:14,500
+Hold START. Red on 1, black on X2.
+
+4
+00:00:14,500 --> 00:00:17,300
+Move red to 2.
+
+5
+00:00:17,300 --> 00:00:23,600
+120 V at 1, nothing at 2. Read across STOP: 1 to 2.
+
+6
+00:00:23,600 --> 00:00:28,600
+Where's the fault? A, START button. B, Control fuse FU. C, STOP button. D, Overload contact.
+
+7
+00:00:28,600 --> 00:00:39,900
+It's C: STOP button. STOP is normally closed and should drop about 0 V. Full voltage across it means the contact is open. Replace the contact block.
+
+8
+00:00:39,900 --> 00:00:43,300
+Practice all 19 faults free. Link in bio.
+

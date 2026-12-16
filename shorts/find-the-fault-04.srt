@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:03,400
+It runs only while you hold START. Let go and it dies.
+
+2
+00:00:03,400 --> 00:00:10,900
+Exhaust fan runs only while the operator holds START. The moment they let go, it stops.
+
+3
+00:00:10,900 --> 00:00:13,700
+Hold START: it runs.
+
+4
+00:00:13,700 --> 00:00:20,000
+Let go: it stops. So START, the coil and the overload all work.
+
+5
+00:00:20,000 --> 00:00:27,100
+Lock out. Push the contactor in by hand. Ohms across the seal-in: 2 to 3.
+
+6
+00:00:27,100 --> 00:00:32,100
+Where's the fault? A, M aux (seal-in). B, START button. C, M coil open. D, Overload contact.
+
+7
+00:00:32,100 --> 00:00:44,200
+It's A: M aux (seal-in). Pushed in by hand, the seal-in contact should read about 0 Ω. It reads OL, so nothing holds the coil in once START is released.
+
+8
+00:00:44,200 --> 00:00:47,600
+Practice all 19 faults free. Link in bio.
+

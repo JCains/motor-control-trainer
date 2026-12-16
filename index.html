@@ -114,6 +114,34 @@ th{font-family:"Barlow Semi Condensed";font-size:16px}
 @media(max-width:999px){.work{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
 @media(max-width:600px){.wo{grid-template-columns:minmax(0,1fr)}.mini{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--yel);color:#141618;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-between;gap:12px;font-family:"Barlow Semi Condensed";font-size:18px;font-weight:700}body{padding-bottom:56px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* video mode: #video=N renders a 1080x1920 short for work order N */
+body.vid{width:1080px;height:1920px;overflow:hidden;background:#0d0f11;padding:0}
+body.vid>:not(#vid){display:none!important}
+#vid{position:relative;width:1080px;height:1920px;color:#eef0f1;cursor:pointer}
+.vtop{position:absolute;top:110px;left:70px;right:70px;height:96px;display:flex;align-items:center;gap:20px}
+.vtag{background:var(--yel);color:#141618;font:700 40px "Barlow Semi Condensed";padding:6px 18px;border-radius:8px;letter-spacing:.03em}
+.vnum{font:700 50px "Barlow Semi Condensed"}
+.vkind{margin-left:auto;font-size:30px;color:#a3abaf;text-align:right;line-height:1.1}
+.vcd{margin-left:auto;width:96px;height:96px;border-radius:50%;border:7px solid var(--yel);display:grid;place-items:center;font:700 58px "Barlow Semi Condensed"}
+.vtxt{position:absolute;top:226px;left:70px;right:70px;height:356px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.vtxt h1{font:700 84px/1.02 "Barlow Semi Condensed";margin:0;letter-spacing:-.01em}
+.vtxt p{margin:0;font-size:46px;line-height:1.28}
+.vtxt .lbl{font:700 30px "Barlow Semi Condensed";color:var(--yel);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.vtxt .ok{font:700 64px/1.05 "Barlow Semi Condensed";color:#4fd18a;margin-bottom:12px}
+.vopt{display:flex;gap:20px;align-items:center;font:600 42px/1.1 "Barlow Semi Condensed";padding:5px 16px;border:3px solid #3a4248;border-radius:14px;margin-top:10px;background:#171b1e}
+.vopt b{width:50px;height:50px;border-radius:50%;background:var(--yel);color:#141618;display:grid;place-items:center;flex:none}
+.vsch{position:absolute;top:604px;left:40px;right:40px;height:640px;background:#15191c;border-radius:18px;border:2px solid #2a3035;padding:10px}
+.vsch{display:grid;place-items:center}.vsch svg{display:block;min-width:0!important}
+.vid svg text{fill:#e8eaeb}.vid svg .tp .lab{font-size:15px;font-weight:700;fill:#c9cfd3}
+.vid svg .tp .ring{stroke-width:5}#vid.vp svg text{font-size:16px}#vid.vp svg .tp .lab{font-size:17px}#vid.fp svg .tp .ring{r:8px;stroke-width:4}#vid.fp svg .tp .lab{font-size:14px}.vid svg .tp.r .dot{fill:#ff6257}.vid svg .tp.k .dot{fill:#e8eaeb}
+.vmeter{position:absolute;top:1268px;left:70px;right:70px;height:230px;background:var(--yel);border-radius:28px;padding:20px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.2)}
+.vlcd{background:#c9d4b4;border:4px solid #1b1d1f;border-radius:12px;height:100%;padding:8px 26px;display:flex;flex-direction:column;justify-content:center;color:#121411;font-family:"Barlow Semi Condensed"}
+.vread{font-size:118px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vread.warn{color:#b3140b}
+.vsub{font-size:32px;font-weight:600;display:flex;gap:26px;flex-wrap:wrap}.vsub .r{color:#a3150e}
+.vchips{position:absolute;top:1524px;left:70px;right:70px;display:flex;flex-wrap:wrap;gap:12px}
+.vchips span{font:600 30px "Barlow Semi Condensed";padding:6px 18px;border-radius:30px;background:#22282d;border:2px solid #343c42}
+.vchips .hot{background:#5a1712;border-color:#d1241b;color:#ffd6d2}.vchips .good{background:#0f3d24;border-color:#2fae68;color:#d4ffe6}.vchips .warn{background:#3d3410;border-color:#f2c010;color:#fff3c4}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -527,11 +555,85 @@ $('#reset').addEventListener('click',()=>{S.ol=false;S.heat=0;update(true)});
 $('#hint').addEventListener('click',()=>{S.hints=Math.min(S.hints+1,FAULTS[S.fi].hints.length);render()});
 $('#xray').addEventListener('change',e=>{S.xray=e.target.checked;if(S.xray)S.usedX=true;render()});
 
-const tick=setInterval(()=>{if(isLoose(F())&&S.disc){if(!S.lc){if(--S.lcT<=0){S.lc=true;update(true)}}else if((K().ks.some(cl)||Object.keys(S.pb).some(k=>S.pb[k]&&k!=='stop'))&&Math.random()<.09){S.lc=false;S.lcT=2+Math.floor(Math.random()*4);update(true)}}const{state}=power();if(state==='hum'){S.heat+=.25;if(S.heat>=12){S.ol=true;S.heat=0;update(true);return}render()}else if(S.heat){S.heat=Math.max(0,S.heat-.5);render()}},250);
+const VM=/^#video=\d+/.test(location.hash);
+const tick=setInterval(()=>{if(VM)return;if(isLoose(F())&&S.disc){if(!S.lc){if(--S.lcT<=0){S.lc=true;update(true)}}else if((K().ks.some(cl)||Object.keys(S.pb).some(k=>S.pb[k]&&k!=='stop'))&&Math.random()<.09){S.lc=false;S.lcT=2+Math.floor(Math.random()*4);update(true)}}const{state}=power();if(state==='hum'){S.heat+=.25;if(S.heat>=12){S.ol=true;S.heat=0;update(true);return}render()}else if(S.heat){S.heat=Math.max(0,S.heat-.5);render()}},250);
 
+// ---- video mode: a scripted vertical short per work order
+// steps: [caption, actions]. Actions, separated by ';': V|R|M meter mode, L red black, P/U button press/release,
+// D off|on, H contactor (hand) or H -, O overload reset, lw wire (loose fault), X loose wire opens, Y it closes again
+const VID={
+ fu:{hook:'Dead starter. No click, no hum. Find it in three readings.',o:['fu','stop','start','coil'],steps:[['Prove control power first: X1 to X2.','V;L X1 X2'],['Hold START. Red on 1, black on X2.','P start;L 1 X2'],['Nothing at 1. Now read across the fuse: X1 to 1.','L X1 1']],rev:'Full voltage across a fuse means it\'s open. A good fuse drops almost nothing. Before you replace it, find out why it blew.'},
+ stop:{hook:'It quit right after someone slammed the STOP button.',o:['stop','start','fu','ol'],steps:[['Hold START. Red on 1, black on X2.','V;P start;L 1 X2'],['Move red to 2.','L 2 X2'],['120 V at 1, nothing at 2. Read across STOP: 1 to 2.','L 1 2']],rev:'STOP is normally closed and should drop about 0 V. Full voltage across it means the contact is open. Replace the contact block.'},
+ start:{hook:'Press START all day long. Not a sound from the starter.',o:['start','stop','coil','seal'],steps:[['Hold START. Red on 2, black on X2.','V;P start;L 2 X2'],['Move red to 3.','L 3 X2'],['120 V at 2, nothing at 3. Read across START: 2 to 3.','L 2 3']],rev:'A closed contact drops about 0 V. With START held there\'s still 120 V across it, so the contact isn\'t making.'},
+ seal:{hook:'It runs only while you hold START. Let go and it dies.',o:['seal','start','coil','ol'],steps:[['Hold START: it runs.','V;P start'],['Let go: it stops. So START, the coil and the overload all work.','U start'],['Lock out. Push the contactor in by hand. Ohms across the seal-in: 2 to 3.','D off;H M;R;L 2 3']],rev:'Pushed in by hand, the seal-in contact should read about 0 Ω. It reads OL, so nothing holds the coil in once START is released.'},
+ coil:{hook:'The controls have power. The contactor won\'t pull in.',o:['coil','start','ol','fu'],steps:[['Hold START. Read across the coil: 3 to 4.','V;P start;L 3 4'],['Full voltage at the coil and still no pull-in. Lock out. Ohms, 3 to 4.','U start;D off;R']],rev:'The voltage was at the coil, so the coil itself is open. A good one reads about 14 Ω. Replace it with one of the same voltage.'},
+ ol:{hook:'OL reset does nothing. The trip flag says normal.',o:['ol','coil','start','stop'],steps:[['Hold START. Red on 3, black on X2.','V;P start;L 3 X2'],['Across the coil: 3 to 4.','L 3 4'],['Zero across the coil. Now across the overload: 4 to X2.','L 4 X2']],rev:'Full control voltage across a contact that should be closed. The overload contact has failed open. Replace the relay and set it to the motor FLA.'},
+ f2:{hook:'Motor hums and won\'t turn. The overload tripped twice today.',o:['f2','f1','m2','mot'],steps:[['Motor off. Check below the fuses: B1 to B3.','V;L B1 B3'],['B1 to B2.','L B1 B2'],['B2 to B3.','L B2 B3'],['Reset and start it. B1 to B2 now reads 240: the motor is backfeeding the dead leg. Don\'t be fooled.','O;P start;U start;L B1 B2']],rev:'Nothing below F2 with the motor off. The overload did its job: the motor was single-phasing. Megger the motor, then replace the fuse.'},
+ m3:{hook:'Hums, then trips the overload. The fuses are brand new.',o:['m3','f3','mot','ol'],steps:[['Motor off. B1 to B3: 480 V. All three pairs below the fuses check good.','V;L B1 B3'],['Reset and start it. Across contactor pole 1: B1 to T1.','O;P start;U start;L B1 T1'],['About 0 V, closed. Now pole 3: B3 to T3.','L B3 T3']],rev:'A closed pole drops about 0 V. 416 V across pole 3 means it isn\'t making. The motor backfeeds T3, so it isn\'t dead, just wrong.'},
+ mot:{hook:'480 V on every motor lead. It still just hums.',o:['mot','m2','f2','ol'],steps:[['Reset and start it. T1 to T2.','V;O;P start;U start;L T1 T2'],['Good voltage at the leads points at the motor. Lock out. Ohms, T1 to T3.','P stop;U stop;D off;R;L T1 T3'],['Now T1 to T2. They should match.','L T1 T2']],rev:'T1 to T3 reads 2.4 Ω but T1 to T2 reads OL: an open winding. The starter is fine. The motor goes to the shop.'},
+ scoil:{hook:'New control fuse. Press START. Pop. Twice.',o:['scoil','gnd','start','fu'],steps:[['Don\'t feed it a third fuse. Lock out and switch to ohms.','D off;R'],['Across the coil: 3 to 4. A good coil reads about 14 Ω.','L 3 4']],rev:'It blows only when START closes, so the short is in what START connects: the coil. 0.3 Ω is a dead short across 120 V.'},
+ gnd:{hook:'New fuse, disconnect on: it blows instantly. Nobody touched START.',o:['gnd','scoil','stop','fu'],steps:[['Lock out. Ohms, wire 1 to ground.','D off;R;L 1 G'],['Wire 2 to ground.','L 2 G'],['Hold STOP to split them. 1 to G.','P stop;L 1 G'],['2 to G, STOP still held.','L 2 G']],rev:'Wire 2 is touching ground. X2 is bonded to ground, so that\'s a dead short across the transformer. Look for nicked insulation at the door hinge.'},
+ loose:{hook:'Drops out at random, twice a minute. Nothing trips.',o:['loose','stop','ol','fu'],steps:[['Hold START: it runs. Leads across the fuse, X1 to 1. Watch MAX.','V;lw 2;P start;L X1 1'],['Nothing. Move across STOP: 1 to 2.','L 1 2'],['There. It dropped out.','X'],['Back to 0 V, but MAX caught 120. It\'s opening between 1 and 2.','Y'],['Lock out. Tug-test wire 2. It pulls right out of the STOP terminal.','U start;D off']],rev:'Every part reads fine at rest. MAX jumping across one section was the clue. Re-terminate, torque to spec, and tug-test the neighbours.'},
+ mgnd:{hook:'F1 blew. They replaced it. It blew again on start.',o:['mgnd','f1','m1','mot'],steps:[['A fuse that blows when the contactor closes points past the contactor. Lock out.','D off;R'],['Ohms, T1 to the motor frame.','L T1 MG'],['Megger it. Good insulation reads over 2000 MΩ.','M']],rev:'The insulation has broken down to the frame. Lift the leads at the motor to tell motor from cable, and fix it before new fuses.'},
+ ilR:{hook:'Runs in reverse. Press FORWARD: nothing.',o:['ilR','fwd','coilF','sealF'],steps:[['Reverse runs fine, so power, STOP and the overload are good.','V;P rev;U rev'],['Stop it. Hold FWD. Red on 3, black on X2.','P stop;U stop;P fwd;L 3 X2'],['Move red to 4.','L 4 X2'],['Across the R interlock: 3 to 4.','L 3 4']],rev:'The R interlock is normally closed and only opens when R pulls in. Full voltage across it with R out means it\'s open.'},
+ sealF:{hook:'Forward runs only while you hold the button. Reverse is fine.',o:['sealF','fwd','ilR','coilF'],steps:[['Hold FWD: it runs forward.','V;P fwd'],['Let go: it stops.','U fwd'],['REV starts and keeps running. Reverse seals in fine.','P rev;U rev'],['Lock out. Push F in by hand. Ohms, 2 to 3.','P stop;U stop;D off;H F;R;L 2 3']],rev:'Pushed in by hand, the F seal-in should read about 0 Ω. It reads OL, so nothing holds F in once FWD is released.'},
+ coilR:{hook:'Forward works. Press REVERSE: not even a click.',o:['coilR','rev','ilF','sealR'],steps:[['Hold REV. Red on 6, black on X2.','V;P rev;L 6 X2'],['Across the R coil: 7 to 5.','L 7 5'],['Full voltage at the coil, no pull-in. Lock out. Ohms, 7 to 5.','U rev;D off;R']],rev:'The voltage was at the coil, so the coil is open. A good one reads about 14 Ω. Replace it.'},
+ r3:{hook:'Forward runs. Reverse hums and trips the overload.',o:['r3','fp3','mot','f3'],steps:[['Reset the overload and run it forward. It runs.','V;O;P fwd;U fwd'],['Stop. Now run it in reverse: it hums.','P stop;U stop;P rev;U rev'],['R feeds B1 to T3. Across that pole.','L B1 T3'],['About 0 V. R also feeds B3 to T1.','L B3 T1']],rev:'In reverse, R swaps L1 and L3. 416 V across the pole from B3 to T1 means it isn\'t closing. Forward already cleared the fuses and motor.'},
+ ilF:{hook:'Forward to reverse without STOP. Bang. Two fuses gone.',o:['ilF','ilR','rev','sealR'],steps:[['REV should do nothing while F is in: the F interlock holds R out. Lock out.','D off;R'],['Ohms across the F interlock: 6 to 7. F is out, so it\'s closed.','L 6 7'],['Push F in by hand. It should open and read OL.','H F']],rev:'It never opens: someone jumpered a bad contact. R pulled in with F still in and shorted L1 to L3. Never jumper an interlock.'},
+ looseFR:{hook:'Drops out in forward only. Reverse runs all shift.',o:['looseFR','ilR','fwd','coilF'],steps:[['Forward only, so watch what only forward uses. Hold FWD. Across the R interlock: 3 to 4.','V;lw 3;P fwd;L 3 4'],['There. It dropped out.','X'],['Back to 0 V, but MAX caught 120. It\'s opening right there.','Y'],['Lock out. Tug-test wire 3. It pulls out of the R interlock terminal.','U fwd;D off']],rev:'Only forward dropped out, so the open had to be in a part only the forward rung uses. Re-terminate and tug-test the neighbours.'}
+};
+const VB={atl:{c:'208 4 446 262',p:'0 6 664 398'},fr:{c:'270 2 450 300',p:'0 0 282 420'}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const secs=t=>Math.max(2.8,Math.round((t.split(/\s+/).length/2.6+1.3)*10)/10);
+function vAct(a){a.split(';').map(x=>x.trim()).filter(Boolean).forEach(x=>{const[c,p,q]=x.split(' ');
+  if(/^[VRM]$/.test(c))S.mode=c;else if(c==='L'){S.red=p;S.blk=q;S.max=0}else if(c==='P')S.pb[p]=true;else if(c==='U')S.pb[p]=false;
+  else if(c==='D'){S.disc=p==='on';if(S.disc)S.hand='';else S.lc=true}else if(c==='H')S.hand=p==='-'?'':p;else if(c==='O'){S.ol=false;S.heat=0}
+  else if(c==='lw')S.lw=p;else if(c==='X')S.lc=false;else if(c==='Y')S.lc=true;settle()});update()}
+function vidInit(){
+  const n=+location.hash.match(/^#video=(\d+)/)[1],fi=Math.min(FAULTS.length,Math.max(1,n))-1,f=FAULTS[fi],v=VID[f.id];
+  document.documentElement.dataset.theme='dark';document.body.classList.add('vid');load(fi);
+  const lwm=v.steps.map(s=>s[1]).join(';').match(/lw (\w+)/);if(lwm)S.lw=lwm[1];
+  const kind=f.k||'atl',grp=ANS[kind].find(a=>a[0]===f.id)[2],lab=id=>ANS[kind].find(a=>a[0]===id)[1];
+  const opts=v.o.slice(1);opts.splice((fi*7+3)%4,0,v.o[0]);const L='ABCD';const ci=opts.indexOf(f.id);
+  const box=document.createElement('div');box.id='vid';
+  box.innerHTML=`<div class="vtop"><span class="vtag">FIND THE FAULT</span><span class="vnum">#${fi+1}</span><span class="vkind" id="vk">${kind==='atl'?'Across-the-line<br>starter':'Forward/reverse<br>starter'}</span></div><div class="vtxt" id="vt"></div><div class="vsch" id="vs"></div><div class="vmeter"><div class="vlcd"><div class="vread" id="vr"></div><div class="vsub" id="vu"></div></div></div><div class="vchips" id="vc"></div>`;
+  document.body.appendChild(box);const sv=$('#sch');$('#vs').appendChild(sv);sv.setAttribute('viewBox',VB[kind][grp]);{const[,,w,h]=VB[kind][grp].split(' ').map(Number),k=Math.min(976/w,616/h);sv.style.width=w*k+'px';sv.style.height=h*k+'px'}box.classList.toggle('vp',grp==='p'&&kind==='atl');box.classList.toggle('fp',grp==='p'&&kind==='fr');
+  sv.querySelectorAll('text').forEach(t=>{if(/^(Contacts shown|Click any|Dashed line)/.test(t.textContent))t.style.display='none'});
+  if(!(grp==='p'&&kind==='fr'))sv.querySelectorAll('.tp .lab').forEach(t=>{const a=t.getAttribute('text-anchor'),x=+t.getAttribute('x');if(a==='end')t.setAttribute('x',x-7);else if(a==='start')t.setAttribute('x',x+5);else t.setAttribute('y',+t.getAttribute('y')+5)});
+  const sym=typeof f.sym==='function'?f.sym():f.sym;
+  const fit=()=>{const t=$('#vt');for(const el of t.querySelectorAll('p,h1,.vopt')){el.style.fontSize=''}let s=1;while(t.scrollHeight>t.clientHeight+2&&s>.5){s-=.05;t.querySelectorAll('p,h1,.vopt').forEach(el=>{el.style.fontSize='';el.style.fontSize=parseFloat(getComputedStyle(el).fontSize)*s+'px'})}};
+  const draw=(html,cd)=>{
+    $('#vt').innerHTML=html;fit();
+    const kd=K(),m=measure(),{state,dir}=power();
+    $('#vr').textContent=m.v;$('#vr').className='vread'+(m.warn?' warn':'');
+    const ml={V:'VOLTS',R:'OHMS',M:'MEGGER'}[S.mode];
+    $('#vu').innerHTML=(S.red?`<span>RED <b class="r">${S.red}</b></span><span>BLACK <b>${S.blk}</b></span>`:'<span>Leads off</span>')+`<span>${ml}</span>`+(isLoose(f.id)&&S.mode==='V'&&S.red?`<span>MAX <b>${S.max.toFixed(1)} V</b></span>`:'');
+    const c=[[S.disc?'Disconnect ON':'Disconnect OFF, locked',S.disc?'':'warn']];
+    kd.pbs.forEach(([k,t])=>{if(S.pb[k])c.push([t+' held','warn'])});
+    kd.ks.forEach(k=>c.push([(kind==='atl'?'Contactor ':k+' ')+(S.hand===k?'held in by hand':S.K[k]?'pulled in':'open'),S.K[k]||S.hand===k?'good':'']));
+    c.push([{run:kind==='fr'?'Motor running '+dir:'Motor running',hum:'Motor humming',stopped:'Motor stopped'}[state],{run:'good',hum:'hot',stopped:''}[state]]);
+    if(S.ol)c.push(['Overload tripped','hot']);if(S.xray){if(!S.fuOk)c.push(['FU blown','hot']);const pb=S.pfb.map((b,i)=>b?'F'+(i+1):'').filter(Boolean);if(pb.length)c.push([pb.join(', ')+' blown','hot'])}
+    $('#vc').innerHTML=c.map(([t,k])=>`<span class="${k}">${t}</span>`).join('');
+    $('#vk').outerHTML=cd?`<span class="vcd" id="vk">${cd}</span>`:`<span class="vkind" id="vk">${kind==='atl'?'Across-the-line<br>starter':'Forward/reverse<br>starter'}</span>`;
+  };
+  const optHtml=`<div class="lbl">Where's the fault? Comment your answer</div>`+opts.map((o,i)=>`<div class="vopt"><b>${L[i]}</b>${esc(lab(o))}</div>`).join('');
+  const why=typeof f.why==='function'?f.why():f.why;
+  const fr=[];
+  fr.push({say:v.hook,d:3.4,go:()=>draw(`<h1>${esc(v.hook)}</h1>`)});
+  fr.push({say:sym,d:secs(sym),go:()=>draw(`<div class="lbl">Work order ${fi+1}</div><p>${esc(sym)}</p>`)});
+  v.steps.forEach(([t,a],i)=>fr.push({say:t,d:secs(t),go:()=>{vAct(a);draw(`<div class="lbl">Reading ${i+1}</div><p>${esc(t)}</p>`)}}));
+  [5,4,3,2,1].forEach(k=>fr.push({say:k===5?'Where\'s the fault? '+opts.map((o,i)=>L[i]+', '+lab(o)).join('. ')+'.':'',d:1,go:()=>draw(optHtml,k)}));
+  fr.push({say:`It's ${L[ci]}: ${lab(f.id)}. ${v.rev}`,d:secs(v.rev)+1.2,go:()=>{S.xray=true;render();draw(`<div class="ok">✓ ${L[ci]} · ${esc(lab(f.id))}</div><p>${esc(v.rev)}</p>`)}});
+  fr.push({say:'Practice all '+FAULTS.length+' faults free. Link in bio.',d:3.4,go:()=>draw(`<div class="lbl">Motor control trainer</div><h1>Practice all ${FAULTS.length} faults free</h1><p style="margin-top:14px">No sign-up. Link in bio.</p>`)});
+  let i=0;const manual=/manual/.test(location.hash);
+  window.VID={n:fr.length,frames:fr.map(x=>({say:x.say,d:x.d})),why,next(){if(i>=fr.length)return null;fr[i].go();return fr[i++].d}};
+  if(!manual){const run=()=>{const d=window.VID.next();if(d!=null)setTimeout(run,d*1000)};document.fonts.ready.then(run);box.addEventListener('click',()=>location.reload())}
+}
 const start=d=>{load(Number.isInteger(d?.fi)?d.fi:Math.max(0,FAULTS.findIndex(f=>!solved.includes(f.id))))};
+addEventListener('hashchange',()=>{if(VM||/^#video=\d+/.test(location.hash))location.reload()});
+if(VM)vidInit();else{
 window.claude?.hot?.snapshot?.(()=>({fi:S.fi}));
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});}
 
 }
 </script>

@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:03,400
+Forward runs. Reverse hums and trips the overload.
+
+2
+00:00:03,400 --> 00:00:09,700
+Conveyor runs forward fine. In reverse the motor hums, then the overload trips.
+
+3
+00:00:09,700 --> 00:00:14,500
+Reset the overload and run it forward. It runs.
+
+4
+00:00:14,500 --> 00:00:18,900
+Stop. Now run it in reverse: it hums.
+
+5
+00:00:18,900 --> 00:00:23,300
+R feeds B1 to T3. Across that pole.
+
+6
+00:00:23,300 --> 00:00:28,100
+About 0 V. R also feeds B3 to T1.
+
+7
+00:00:28,100 --> 00:00:33,100
+Where's the fault? A, F pole L3. B, Motor winding. C, Fuse F3. D, R pole L3.
+
+8
+00:00:33,100 --> 00:00:46,000
+It's D: R pole L3. In reverse, R swaps L1 and L3. 416 V across the pole from B3 to T1 means it isn't closing. Forward already cleared the fuses and motor.
+
+9
+00:00:46,000 --> 00:00:49,400
+Practice all 19 faults free. Link in bio.
+
