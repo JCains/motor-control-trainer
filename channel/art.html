@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Channel art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Renders channel art. Open art.html?name=fault|seal&kind=pfp|yt|fb. tools/make-channel-art.js screenshots every combination. */
+:root{--bg:#111315;--ink:#e8eaeb;--mute:#8d969b;--yel:#f2c010;--red:#ff4f45;--line:#262b2f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+#art{position:relative;overflow:hidden;background:var(--bg)}
+#art svg{position:absolute;inset:0}
+.w{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.y{stroke:var(--yel)}
+.r{stroke:var(--red)}
+.grid{stroke:var(--line);stroke-width:2}
+.t{position:absolute;left:0;right:0;text-align:center}
+.name{font:800 1px "Barlow Semi Condensed",sans-serif;letter-spacing:-.01em;line-height:.9;color:var(--ink);text-transform:uppercase}
+.name b{color:var(--yel);font-weight:800}
+.tag{font:600 1px Barlow,sans-serif;color:var(--mute)}
+.chip{display:inline-block;background:var(--yel);color:#141618;font:700 1px "Barlow Semi Condensed",sans-serif;letter-spacing:.04em;border-radius:.2em;padding:.12em .45em}
+</style>
+</head>
+<body>
+<div id="art"></div>
+<script>
+const q=new URLSearchParams(location.search),NAME=q.get('name')||'fault',KIND=q.get('kind')||'pfp';
+const SIZE={pfp:[800,800],yt:[2560,1440],fb:[1640,624]}[KIND];
+const NM={fault:{a:'Find the ',b:'Fault',tag:'Real readings. Real faults. Find it before the reveal.'},
+          seal:{a:'Seal',b:'-In',tag:'Motor control troubleshooting, one fault at a time.'}}[NAME];
+const art=document.getElementById('art');art.style.width=SIZE[0]+'px';art.style.height=SIZE[1]+'px';
+const NS='http://www.w3.org/2000/svg';
+const svg=(w,h)=>{const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('width',w);s.setAttribute('height',h);art.appendChild(s);return s};
+const el=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const path=(p,d,cls,sw)=>el(p,'path',{d,class:'w '+(cls||''),'stroke-width':sw});
+
+// One ladder rung: STOP (NC) - START (NO) with seal-in branch - coil. x0..x1 at height y, scale k.
+// hi: 'seal' highlights the seal-in branch in yellow, 'gap' puts a red target on START's gap.
+function rung(p,x0,x1,y,k,hi,sw){
+  const L=x1-x0,c=k*18,seg=[x0,x0+L*.18,x0+L*.24,x0+L*.40,x0+L*.46,x0+L*.78,x0+L*.86,x1];
+  const sx=seg[1],ex=seg[3],cx=(seg[5]+seg[6])/2,r=(seg[6]-seg[5])/2;
+  path(p,`M${seg[0]} ${y}H${sx}M${seg[2]} ${y}H${ex}M${seg[4]} ${y}H${seg[5]}M${seg[6]} ${y}H${seg[7]}`,'',sw);
+  // STOP NC: two plates with a slash
+  path(p,`M${sx} ${y-c}V${y+c}M${seg[2]} ${y-c}V${y+c}M${sx-c*.4} ${y+c*1.1}L${seg[2]+c*.4} ${y-c*1.1}`,'',sw);
+  // START NO
+  path(p,`M${ex} ${y-c}V${y+c}M${seg[4]} ${y-c}V${y+c}`,hi==='gap'?'r':'',sw);
+  // seal-in branch around START
+  const bx0=ex-L*.06,bx1=seg[4]+L*.06,by=y+c*3.4;
+  path(p,`M${bx0} ${y}V${by}H${ex}M${seg[4]} ${by}H${bx1}V${y}M${ex} ${by-c}V${by+c}M${seg[4]} ${by-c}V${by+c}`,hi==='seal'?'y':'',sw);
+  el(p,'circle',{cx,cy:y,r,class:'w '+(hi==='seal'?'y':''),'stroke-width':sw});
+  return {ex,sx:seg[4],cx,r};
+}
+function target(p,x,y,R,sw){
+  el(p,'circle',{cx:x,cy:y,r:R,class:'w r','stroke-width':sw});
+  path(p,`M${x-R*1.5} ${y}H${x-R*.45}M${x+R*.45} ${y}H${x+R*1.5}M${x} ${y-R*1.5}V${y-R*.45}M${x} ${y+R*.45}V${y+R*1.5}`,'r',sw);
+}
+function grid(p,w,h,step){for(let x=step/2;x<w;x+=step)path(p,`M${x} 0V${h}`,'grid',2);for(let y=step/2;y<h;y+=step)path(p,`M0 ${y}H${w}`,'grid',2)}
+function ladder(p,x0,x1,y0,y1,n,sw,hiRow,hi){
+  path(p,`M${x0} ${y0}V${y1}M${x1} ${y0}V${y1}`,'',sw);
+  const gap=(y1-y0)/n;for(let i=0;i<n;i++)rung(p,x0,x1,y0+gap*(i+.35),gap/120,i===hiRow?hi:'',sw);
+}
+function text(html,top,size,cls){const d=document.createElement('div');d.className='t';d.style.top=top+'px';d.innerHTML=`<span class="${cls}" style="font-size:${size}px">${html}</span>`;art.appendChild(d);return d}
+const nameHtml=`${NM.a}<b>${NM.b}</b>`;
+
+if(KIND==='pfp'){
+  const s=svg(800,800);grid(s,800,800,50);
+  // keep everything inside the circle crop (radius ~ 340)
+  el(s,'circle',{cx:400,cy:400,r:330,fill:'#111315',class:'w y','stroke-width':18});
+  if(NAME==='fault'){
+    // an open contact with a red target on the gap
+    path(s,'M150 400H345M455 400H650M345 330V470M455 330V470','',22);
+    target(s,400,400,70,16);
+  }else{
+    // START with the seal-in branch around it, branch in yellow
+    path(s,'M140 330H330M470 330H660M330 270V390M470 270V390','',22);
+    path(s,'M270 330V520H330M470 520H530V330M330 460V580M470 460V580','y',22);
+  }
+}
+if(KIND==='yt'){
+  const s=svg(2560,1440);grid(s,2560,1440,64);
+  // decorative ladders outside the 1546x423 safe area (seen on TV and desktop)
+  ladder(s,90,440,140,1300,6,6,2,'seal');ladder(s,2120,2470,140,1300,6,6,3,'gap');
+  // safe area: 507..2053 x 508..931
+  text(nameHtml,560,210,'name');
+  text(NM.tag,822,52,'tag');
+  text(`<span class="chip" style="font-size:40px">FREE TRAINER · LINK BELOW</span>`,1000,40,'');
+  text(`New shorts every week · Pause before the reveal`,1080,40,'tag');
+}
+if(KIND==='fb'){
+  const s=svg(1640,624);grid(s,1640,624,52);
+  ladder(s,50,270,70,560,4,5,1,'seal');ladder(s,1370,1590,70,560,4,5,2,'gap');
+  text(nameHtml,165,136,'name');
+  text(NM.tag,350,36,'tag');
+  text(`<span class="chip" style="font-size:30px">FREE MOTOR CONTROL TRAINER · LINK IN BIO</span>`,430,30,'');
+}
+document.fonts.ready.then(()=>document.body.dataset.ready='1');
+</script>
+</body>
+</html>
