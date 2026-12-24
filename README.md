@@ -54,6 +54,12 @@ It's a single HTML file with no build step and no server. It's served with GitHu
 
 Progress is saved in the browser's local storage.
 
+## Study guide
+
+[`guide/study-guide.pdf`](guide/study-guide.pdf) is a 12-page printable guide: the troubleshooting method, what each meter reading means, both schematics, all 19 work orders with space to write your readings, the answers, and a quick card for your meter case. Give it away as a free download, or print it for a class.
+
+To rebuild it after changing a fault, run `node tools/make-guide.js` (needs Node and Playwright).
+
 ## Find the Fault shorts
 
 Add `#video=N` to the address (for example `index.html#video=7`) and the trainer plays work order N as a vertical 1080×1920 short. It shows a hook, the work order and real meter readings from the simulation, then four choices with a countdown and the answer.
